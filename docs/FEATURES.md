@@ -35,9 +35,10 @@ evidence-based model (`rhythmModel` = 1), and only when they still hold the old 
   blink reminders hold too.
 - **The microphone stops every timer:** while any app is using the microphone (a call, a recording, dictation;
   `CallDetector`, no permission needed, checked every 5 s) the break timer, a running Pomodoro, water and blink
-  reminders all pause ("Paused while the microphone is on", always on). When it goes off they pick up where they were,
-  not from the start. A break under way when it comes on leaves the screen uncounted, the round unmoved, and is due
-  again once the microphone is off.
+  reminders all pause ("Paused for the microphone, back a minute after it's off", always on). Nothing is dropped or
+  skipped: a minute after it goes off (`microphoneGrace`, so a gap in a call doesn't bring a break) they pick up where
+  they were, not from the start, and a break or glass that came due meanwhile shows then. A break under way when it
+  comes on leaves the screen uncounted, the round unmoved, and comes back the same way.
 - **5 More Minutes:** on the warning, the break, the menu and the right-click menu. Twice per break at most; never a
   skip, and the round doesn't move on, so a long break stays long.
 - **The heads-up is the menu bar:** the eye fills for the last minute and while a break waits. The toast is optional.

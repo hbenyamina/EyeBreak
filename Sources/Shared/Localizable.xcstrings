@@ -3146,22 +3146,22 @@
         }
       }
     },
+    "Paused for the microphone, back a minute after it's off": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف بسبب الميكروفون، ويعود بعد دقيقة من إيقافه"
+          }
+        }
+      }
+    },
     "Paused until your shift": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "متوقف حتى بداية العمل"
-          }
-        }
-      }
-    },
-    "Paused while the microphone is on": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "متوقف أثناء تشغيل الميكروفون"
           }
         }
       }

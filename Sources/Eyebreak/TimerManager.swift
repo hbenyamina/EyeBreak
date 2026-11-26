@@ -18,7 +18,7 @@ enum PauseReason: Equatable {
         case .idle: return String(localized: "Paused while you're away")
         case .screenLocked: return String(localized: "Paused while the screen is locked")
         case .outsideWorkHours: return String(localized: "Paused until your shift")
-        case .microphone: return String(localized: "Paused while the microphone is on")
+        case .microphone: return String(localized: "Paused for the microphone, back a minute after it's off")
         }
     }
 
