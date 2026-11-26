@@ -527,18 +527,21 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - Presence & Schedule
     private func setupPresence() {
-        Publishers.CombineLatest3(presenceMonitor.$isIdle, presenceMonitor.$isScreenLocked, presenceMonitor.$isWithinSchedule)
+        // Every timer (breaks, Pomodoro, water, blinks) stops while the microphone is on
+        Publishers.CombineLatest4(presenceMonitor.$isIdle, presenceMonitor.$isScreenLocked, presenceMonitor.$isWithinSchedule,
+                                  presenceMonitor.$isMicrophoneOn)
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] isIdle, isLocked, isWithinSchedule in
+            .sink { [weak self] isIdle, isLocked, isWithinSchedule, isMicrophoneOn in
                 let reason: PauseReason? = !isWithinSchedule ? .outsideWorkHours
                     : isLocked ? .screenLocked
+                    : isMicrophoneOn ? .microphone
                     : isIdle ? .idle
                     : nil
                 self?.timerManager.setAutoPause(reason)
             }
             .store(in: &cancellables)
 
-        // Breaks and reminders hold while a camera or the microphone is in use
+        // Breaks and reminders hold while a camera is in use
         presenceMonitor.$isInCall
             .removeDuplicates()
             .receive(on: DispatchQueue.main)

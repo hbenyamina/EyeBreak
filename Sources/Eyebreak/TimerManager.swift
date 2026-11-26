@@ -9,6 +9,8 @@ enum PauseReason: Equatable {
     case screenLocked
     /// Smart Schedule: outside the shift.
     case outsideWorkHours
+    /// Some app is using the microphone: a call, a recording, dictation.
+    case microphone
 
     var label: String {
         switch self {
@@ -16,6 +18,7 @@ enum PauseReason: Equatable {
         case .idle: return String(localized: "Paused while you're away")
         case .screenLocked: return String(localized: "Paused while the screen is locked")
         case .outsideWorkHours: return String(localized: "Paused until your shift")
+        case .microphone: return String(localized: "Paused while the microphone is on")
         }
     }
 
@@ -25,6 +28,7 @@ enum PauseReason: Equatable {
         case .idle: return "moon.zzz.fill"
         case .screenLocked: return "lock.fill"
         case .outsideWorkHours: return "moon.zzz.fill"
+        case .microphone: return "mic.fill"
         }
     }
 }
@@ -228,8 +232,9 @@ class TimerManager: ObservableObject {
         }
     }
 
-    /// Idle, screen lock and Smart Schedule pauses. Coming back from being away restarts the
-    /// work interval — you already rested.
+    /// Idle, screen lock, microphone and Smart Schedule pauses. Coming back from being away
+    /// restarts the work interval — you already rested; the microphone going off picks up
+    /// where it left off, since a call isn't a rest for the eyes.
     func setAutoPause(_ reason: PauseReason?) {
         requestedAutoPause = reason
         applyAutoPause()
@@ -242,8 +247,19 @@ class TimerManager: ObservableObject {
         guard reason != autoPauseReason else { return }
         // Being away during a break is the point of the break; applied once it ends
         if isOnBreak && (reason == .idle || reason == .screenLocked) { return }
+        // The microphone came on mid-break: it leaves the screen, uncounted and with the round
+        // where it was, and is due again once the microphone is off
+        if isOnBreak && reason == .microphone {
+            let wasPreview = isPreviewBreak
+            isOnBreak = false
+            onBreakEnd?(false)
+            isLongBreak = false
+            isPomodoroBreak = false
+            showsSkipNote = false
+            if wasPreview { resetWorkTimer() } else { timeRemaining = 0 }
+        }
 
-        let wasAway = autoPauseReason != nil
+        let wasAway = autoPauseReason != nil && autoPauseReason != .microphone
         autoPauseReason = reason
         if reason != nil {
             hasShownWarning = false

@@ -9,7 +9,9 @@ final class PresenceMonitor: ObservableObject {
     @Published private(set) var isIdle = false
     @Published private(set) var isScreenLocked = false
     @Published private(set) var isWithinSchedule = true
+    /// On a call by camera; the microphone pauses everything on its own (`isMicrophoneOn`).
     @Published private(set) var isInCall = false
+    @Published private(set) var isMicrophoneOn = false
 
     private let settings: AppSettings
     private let shift: ShiftModel
@@ -51,7 +53,10 @@ final class PresenceMonitor: ObservableObject {
             isIdle = false
         }
 
-        let inCall = settings.holdDuringCalls && (CallDetector.cameraInUse() || CallDetector.microphoneInUse())
+        let micOn = CallDetector.microphoneInUse()
+        if micOn != isMicrophoneOn { isMicrophoneOn = micOn }
+
+        let inCall = settings.holdDuringCalls && CallDetector.cameraInUse()
         if inCall != isInCall { isInCall = inCall }
     }
 
