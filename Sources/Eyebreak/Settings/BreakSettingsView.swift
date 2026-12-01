@@ -53,6 +53,12 @@ struct BreakSettingsView: View {
                 ToggleRow(title: "Hold breaks during calls",
                           subtitle: "While a camera is on. The microphone pauses every timer whenever it's on. EyeBreak only checks whether they're on; it never sees or hears anything.",
                           isOn: $settings.holdDuringCalls)
+                ToggleRow(title: "Don't let me skip breaks",
+                          subtitle: "Hides the Skip button, 5 More Minutes and the ESC shortcut so every break runs to the end.",
+                          isOn: $settings.skipPreventionEnabled)
+                ToggleRow(title: "Dry-eye warning",
+                          subtitle: "After several skips in a row, the next break opens with a plain note about why it matters.",
+                          isOn: $settings.dryEyeWarningEnabled)
             }
 
             MoreOptions {

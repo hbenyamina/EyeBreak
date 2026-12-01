@@ -95,7 +95,8 @@ class TimerManager: ObservableObject {
     /// How long a break due mid-sentence waits for you to stop typing.
     static let longestWait = 120
 
-    var canPostpone: Bool { postponesUsed < Self.maxPostpones && !isPreviewBreak }
+    var canPostpone: Bool { postponesUsed < Self.maxPostpones && !isPreviewBreak && !settings.skipPreventionEnabled }
+    var canSkip: Bool { !settings.skipPreventionEnabled || isPreviewBreak }
 
     /// What the break asks of you right now.
     var breakStep: BreakStep {
@@ -294,6 +295,7 @@ class TimerManager: ObservableObject {
     #endif
 
     func skipBreak() {
+        guard canSkip else { return }
         if isOnBreak && isPreviewBreak {
             endBreak(completed: false)
             return
@@ -319,7 +321,7 @@ class TimerManager: ObservableObject {
     /// "5 more minutes": the same break comes back in five, and it isn't a skip. Offered
     /// twice; after that, take it or skip it.
     func postpone() {
-        guard canPostpone, isOnBreak || isInWarningPeriod || isWaitingForPause else { return }
+        guard canPostpone, !settings.skipPreventionEnabled, isOnBreak || isInWarningPeriod || isWaitingForPause else { return }
         postponesUsed += 1
         if isOnBreak {
             // Not `endBreak`: the round doesn't move on, so a long break stays long
@@ -484,6 +486,7 @@ class TimerManager: ObservableObject {
 
     /// Several breaks skipped in a row: say once, plainly, why this one matters.
     private func skipNoteIsDue() -> Bool {
+        guard settings.dryEyeWarningEnabled else { return false }
         guard skippedBreakStreak >= settings.skipsBeforeDryEyeNudge else { return false }
         let today = Calendar.current.startOfDay(for: Date())
         guard lastSkipNoteDay != today else { return false }

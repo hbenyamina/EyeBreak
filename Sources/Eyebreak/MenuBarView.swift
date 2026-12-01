@@ -45,7 +45,9 @@ struct MenuBarView: View {
                     if timerManager.canPostpone {
                         MenuRow(icon: "clock.arrow.circlepath", title: "5 More Minutes") { timerManager.postpone() }
                     }
-                    MenuRow(icon: "forward", title: "Skip This Break") { timerManager.skipBreak() }
+                    if timerManager.canSkip {
+                        MenuRow(icon: "forward", title: "Skip This Break") { timerManager.skipBreak() }
+                    }
                 }
                 MenuRow(icon: "eye", title: "Take a Break Now", action: actions.takeBreak)
                     .disabled(timerManager.isOnBreak)

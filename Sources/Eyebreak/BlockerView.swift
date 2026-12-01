@@ -163,6 +163,7 @@ private struct GuideSurface: ViewModifier {
 // MARK: - Actions
 
 /// "5 more minutes" (never a skip, twice at most), and esc to skip.
+/// Hidden entirely when skip prevention is on.
 struct BreakActions: View {
     @ObservedObject var timerManager: TimerManager
 
@@ -173,7 +174,9 @@ struct BreakActions: View {
                     .buttonStyle(SoftButtonStyle(size: .large))
                     .help(Text("The break comes back in 5 minutes. It isn't counted as skipped."))
             }
-            SkipHint()
+            if timerManager.canSkip {
+                SkipHint()
+            }
         }
     }
 }

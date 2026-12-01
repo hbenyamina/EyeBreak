@@ -62,14 +62,16 @@ struct FloatingBreakView: View {
                         Button("5 More Minutes") { timerManager.postpone() }
                             .buttonStyle(SoftButtonStyle())
                     }
-                    Button(action: onSkip) {
-                        HStack(spacing: 6) {
-                            Text("Skip")
-                            Text(verbatim: "esc").foregroundStyle(.secondary)
+                    if timerManager.canSkip {
+                        Button(action: onSkip) {
+                            HStack(spacing: 6) {
+                                Text("Skip")
+                                Text(verbatim: "esc").foregroundStyle(.secondary)
+                            }
                         }
+                        .buttonStyle(SoftButtonStyle())
+                        .keyboardShortcut(.cancelAction)
                     }
-                    .buttonStyle(SoftButtonStyle())
-                    .keyboardShortcut(.cancelAction)
                 }
             }
         }
