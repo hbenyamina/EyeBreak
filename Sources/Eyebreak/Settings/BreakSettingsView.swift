@@ -136,6 +136,9 @@ struct BreakSettingsView: View {
                 ForEach(FocusSound.allCases) { Text(verbatim: $0.label).tag($0) }
             }
             SliderRow(title: "Volume", value: $settings.focusSoundVolume, range: 5...100, step: 5) { "\($0)%" }
+            ToggleRow(title: "Play through breaks",
+                      subtitle: "Keep the sound going during breaks instead of pausing it.",
+                      isOn: $settings.focusSoundContinuous)
             ToggleRow(title: "Play automatically during Pomodoro",
                       subtitle: "Starts when a focus block begins, stops when the Pomodoro ends.",
                       isOn: $settings.focusSoundAutoPlay)

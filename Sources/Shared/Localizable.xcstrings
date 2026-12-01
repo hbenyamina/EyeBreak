@@ -5195,6 +5195,26 @@
           }
         }
       }
+    },
+    "Play through breaks": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل أثناء الاستراحات"
+          }
+        }
+      }
+    },
+    "Keep the sound going during breaks instead of pausing it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستمر الصوت أثناء الاستراحات بدلاً من إيقافه مؤقتاً."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

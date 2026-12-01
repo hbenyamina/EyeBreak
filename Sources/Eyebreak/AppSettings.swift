@@ -170,7 +170,7 @@ final class AppSettings: ObservableObject {
         case waterReminderEnabled, waterReminderInterval, waterReminderStyle
         case useCustomWaterReminder, customWaterReminderIcon, customWaterReminderMessage
         case ambientRemindersEnabled, ambientReminderIntervalMinutes, ambientReminderDurationSeconds
-        case focusSoundType, focusSoundVolume, focusSoundAutoPlay
+        case focusSoundType, focusSoundVolume, focusSoundAutoPlay, focusSoundContinuous
         case hasLaunchedBefore
         // 3.2's own switches; 3.0's `showMenuBarCountdown` and 3.1's `menuBarCountdown` are left unread
         case menuBarShowsBreak, menuBarShowsShift, menuBarShowsPomodoro
@@ -253,6 +253,7 @@ final class AppSettings: ObservableObject {
     @Published var focusSoundType: FocusSound { didSet { set(focusSoundType.rawValue, .focusSoundType) } }
     @Published var focusSoundVolume: Int { didSet { set(focusSoundVolume, .focusSoundVolume) } }
     @Published var focusSoundAutoPlay: Bool { didSet { set(focusSoundAutoPlay, .focusSoundAutoPlay) } }
+    @Published var focusSoundContinuous: Bool { didSet { set(focusSoundContinuous, .focusSoundContinuous) } }
 
     // MARK: Appearance
     @Published var themeTypes: [ThemeSurface: ThemeType] {
@@ -392,6 +393,7 @@ final class AppSettings: ObservableObject {
             Key.focusSoundType.rawValue: FocusSound.pinkNoise.rawValue,
             Key.focusSoundVolume.rawValue: 30,
             Key.focusSoundAutoPlay.rawValue: false,
+            Key.focusSoundContinuous.rawValue: false,
             Key.hasLaunchedBefore.rawValue: false,
             // The shift, and a Pomodoro while one runs; the eye itself fills before a break
             Key.menuBarShowsBreak.rawValue: false,
@@ -452,6 +454,7 @@ final class AppSettings: ObservableObject {
         focusSoundType = FocusSound(rawValue: defaults.string(forKey: Key.focusSoundType.rawValue) ?? "") ?? .pinkNoise
         focusSoundVolume = min(max(defaults.integer(forKey: Key.focusSoundVolume.rawValue), 0), 100)
         focusSoundAutoPlay = defaults.bool(forKey: Key.focusSoundAutoPlay.rawValue)
+        focusSoundContinuous = defaults.bool(forKey: Key.focusSoundContinuous.rawValue)
 
         var types: [ThemeSurface: ThemeType] = [:]
         var customs: [ThemeSurface: ColorTheme] = [:]
