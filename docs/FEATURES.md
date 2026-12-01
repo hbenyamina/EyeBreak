@@ -44,9 +44,12 @@ evidence-based model (`rhythmModel` = 1), and only when they still hold the old 
 - **The heads-up is the menu bar:** the eye fills for the last minute and while a break waits. The toast is optional.
 - **Honest counting:** a Window or Notification break you type through for more than half of it is a skip.
 - ESC skips a break (counted), as does ⌥⇧⎋ from any app, also before a break starts or while it waits.
-- **Skip note:** after `skipsBeforeDryEyeNudge` (2) skips in a row, the next break opens with one plain line ("2
-  breaks skipped in a row. Screens cut blinking by about two thirds; this one takes 30 seconds."), at most once a
-  day. No picture, no red. (2.2.0's dry-eye picture and 3.0's quotes are gone.)
+- **Skip prevention** (`skipPreventionEnabled`, off): when on, hides the Skip button, 5 More Minutes and the ESC/⌥⇧⎋
+  shortcuts so every break runs to the end. Settable under Breaks.
+- **Dry-eye warning** (`dryEyeWarningEnabled`, on): after `skipsBeforeDryEyeNudge` (2) skips in a row, the next break
+  opens with one plain line ("2 breaks skipped in a row. Screens cut blinking by about two thirds; this one takes
+  30 seconds."), at most once a day. No picture, no red. Settable under Breaks. (2.2.0's dry-eye picture and 3.0's
+  quotes are gone.)
 
 ## 2. Break styles (`breakStyle`)
 

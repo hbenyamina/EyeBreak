@@ -123,8 +123,10 @@ struct WarningView: View {
                 Button("5 More Minutes") { timerManager.postpone() }
                     .buttonStyle(SoftButtonStyle())
             }
-            Button("Skip", action: onSkip)
-                .buttonStyle(SoftButtonStyle())
+            if timerManager.canSkip {
+                Button("Skip", action: onSkip)
+                    .buttonStyle(SoftButtonStyle())
+            }
         }
         .padding(.leading, 12)
         .padding(.trailing, 14)

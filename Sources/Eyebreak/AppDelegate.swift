@@ -664,6 +664,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         hotkeyManager.onOverride = { [weak self] in
             guard let self = self else { return }
             let timer = self.timerManager!
+            guard timer.canSkip else { return }
             guard timer.isOnBreak || timer.isInWarningPeriod || timer.isWaitingForPause else { return }
             timer.skipBreak()
         }
@@ -672,7 +673,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // for water. The same key means the same thing everywhere.
         hotkeyManager.onEscape = { [weak self] in
             guard let self = self else { return false }
-            if self.timerManager.isOnBreak && self.timerManager.currentBreakStyle != .notificationOnly {
+            if self.timerManager.isOnBreak && self.timerManager.currentBreakStyle != .notificationOnly && self.timerManager.canSkip {
                 self.timerManager.skipBreak()
                 return true
             }

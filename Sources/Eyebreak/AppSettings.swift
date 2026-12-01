@@ -159,6 +159,7 @@ final class AppSettings: ObservableObject {
         case workIntervalMinutes, breakDurationSeconds, preBreakWarningSeconds, autoStartTimer
         case longBreakEvery, longBreakMinutes
         case soundEffectsEnabled, breakStyle
+        case skipPreventionEnabled, dryEyeWarningEnabled
         case skipsBeforeDryEyeNudge, dailyBreakGoal, breakGoalFollowsShift
         case waitForPause, holdDuringCalls
         case pomodoroFocusMinutes, pomodoroBreakMinutes, pomodoroLongBreakMinutes, pomodoroLongBreakEvery, pomodoroAutoContinue
@@ -190,7 +191,11 @@ final class AppSettings: ObservableObject {
     @Published var autoStartTimer: Bool { didSet { set(autoStartTimer, .autoStartTimer) } }
     @Published var soundEffectsEnabled: Bool { didSet { set(soundEffectsEnabled, .soundEffectsEnabled) } }
     @Published var breakStyle: BreakStyle { didSet { set(breakStyle.rawValue, .breakStyle) } }
-    /// Skipped breaks in a row before the next break says why it matters. Not in Settings.
+    /// Breaks cannot be skipped: no ESC, no ⌥⇧⎋, no 5 More Minutes.
+    @Published var skipPreventionEnabled: Bool { didSet { set(skipPreventionEnabled, .skipPreventionEnabled) } }
+    /// Show the dry-eye note after several skips in a row.
+    @Published var dryEyeWarningEnabled: Bool { didSet { set(dryEyeWarningEnabled, .dryEyeWarningEnabled) } }
+    /// Skipped breaks in a row before the next break says why it matters.
     @Published var skipsBeforeDryEyeNudge: Int { didSet { set(skipsBeforeDryEyeNudge, .skipsBeforeDryEyeNudge) } }
     /// The goal when it doesn't follow the shift.
     @Published var dailyBreakGoal: Int { didSet { set(dailyBreakGoal, .dailyBreakGoal) } }
@@ -350,6 +355,8 @@ final class AppSettings: ObservableObject {
             Key.longBreakMinutes.rawValue: recommended.longMinutes,
             Key.soundEffectsEnabled.rawValue: true,
             Key.breakStyle.rawValue: BreakStyle.blurScreen.rawValue,
+            Key.skipPreventionEnabled.rawValue: false,
+            Key.dryEyeWarningEnabled.rawValue: true,
             Key.skipsBeforeDryEyeNudge.rawValue: config.dryEyeNudgeThreshold,
             Key.dailyBreakGoal.rawValue: 15,
             Key.breakGoalFollowsShift.rawValue: true,
@@ -400,6 +407,8 @@ final class AppSettings: ObservableObject {
         soundEffectsEnabled = defaults.bool(forKey: Key.soundEffectsEnabled.rawValue)
         let style = BreakStyle(rawValue: defaults.string(forKey: Key.breakStyle.rawValue) ?? "") ?? .blurScreen
         breakStyle = style == .eyeExercise ? .blurScreen : style
+        skipPreventionEnabled = defaults.bool(forKey: Key.skipPreventionEnabled.rawValue)
+        dryEyeWarningEnabled = defaults.bool(forKey: Key.dryEyeWarningEnabled.rawValue)
         skipsBeforeDryEyeNudge = max(defaults.integer(forKey: Key.skipsBeforeDryEyeNudge.rawValue), 1)
         dailyBreakGoal = max(defaults.integer(forKey: Key.dailyBreakGoal.rawValue), 1)
         breakGoalFollowsShift = defaults.bool(forKey: Key.breakGoalFollowsShift.rawValue)
