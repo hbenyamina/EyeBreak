@@ -5015,6 +5015,186 @@
           }
         }
       }
+    },
+    "Pink Noise": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضوضاء وردية"
+          }
+        }
+      }
+    },
+    "Brown Noise": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضوضاء بنّية"
+          }
+        }
+      }
+    },
+    "White Noise": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضوضاء بيضاء"
+          }
+        }
+      }
+    },
+    "Rain": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مطر"
+          }
+        }
+      }
+    },
+    "Stream": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جدول"
+          }
+        }
+      }
+    },
+    "Balanced and natural, with the best evidence for sustained attention.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوازنة وطبيعية، مع أقوى دليل على تحسين التركيز المستمر."
+          }
+        }
+      }
+    },
+    "Deep and warm, emphasising low frequencies.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عميقة ودافئة، تُبرز الترددات المنخفضة."
+          }
+        }
+      }
+    },
+    "Even across all frequencies. Effective but can sound harsh.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متساوية في جميع الترددات. فعّالة لكنها قد تبدو حادّة."
+          }
+        }
+      }
+    },
+    "Steady rain, good at masking distracting speech.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مطر مستمر، يحجب الأصوات المشتّتة."
+          }
+        }
+      }
+    },
+    "A flowing stream, steady and calming.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جدول جارٍ، هادئ ومريح."
+          }
+        }
+      }
+    },
+    "Play Focus Sound": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل صوت التركيز"
+          }
+        }
+      }
+    },
+    "Stop Focus Sound": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف صوت التركيز"
+          }
+        }
+      }
+    },
+    "Focus sounds": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أصوات التركيز"
+          }
+        }
+      }
+    },
+    "Background noise that plays while you work. Evidence is strongest for pink noise; some people focus better without any. Stops during breaks.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضوضاء خلفية تعمل أثناء العمل. الدليل أقوى للضوضاء الوردية، لكن بعض الناس يركّزون أفضل بدونها. تتوقف أثناء الاستراحات."
+          }
+        }
+      }
+    },
+    "Sound": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصوت"
+          }
+        }
+      }
+    },
+    "Volume": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستوى الصوت"
+          }
+        }
+      }
+    },
+    "Play automatically during Pomodoro": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل تلقائي أثناء بومودورو"
+          }
+        }
+      }
+    },
+    "Starts when a focus block begins, stops when the Pomodoro ends.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبدأ مع بداية فترة التركيز ويتوقف عند انتهاء البومودورو."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

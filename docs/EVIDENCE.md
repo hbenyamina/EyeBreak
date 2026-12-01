@@ -165,6 +165,44 @@ the reminder whenever any drink is logged. Judge "behind" from the running total
 (`expected = shift target × elapsed ÷ shift`), and dip the line only when a glass behind; Esc keeps meaning "not
 drinking now".
 
+## 6. Focus sounds
+
+**Background noise can help or hurt, depending on the person.**
+- Söderlund, Sikström & Smart 2007 (*J Child Psych Psychiatry* 48:840–847) and Söderlund et al. 2010
+  (*Behavioral and Brain Functions* 6:55): white noise at 65–78 dB improved memory in children with ADHD
+  symptoms via stochastic resonance — external noise compensating for low internal dopamine-driven neural
+  noise. Helps et al. 2014 replicated at 65 dB. **Moderate.**
+- A 2024 meta-analysis (13 studies, n=335) found white and pink noise improved task performance in people
+  with ADHD symptoms (effect size g=0.249) but *worsened* it in neurotypical participants (g=−0.212).
+  **Moderate.**
+- Mehta, Zhu & Cheema 2012 (*J Consumer Research* 39:784–799): moderate ambient noise (~70 dB) improved
+  creative performance; louder noise (~85 dB) impaired it. **Moderate** (creativity, not sustained attention).
+- Braasch 2015 (Acoustical Society of America): a mountain-stream sound masked speech as well as white noise
+  in offices and was preferred 6:1. **Weak** (conference paper).
+
+**Pink noise** (1/f spectrum, −3 dB/octave rolloff): the best evidence-to-pleasantness ratio. Equal energy
+per octave, perceived as balanced and natural. Small studies show benefits for sustained attention.
+
+**Brown noise** (1/f², −6 dB/octave): deep and warm. No controlled studies on focus; popularity is
+anecdotal. The low-frequency emphasis is perceived as calming.
+
+**White noise** (flat spectrum): the most studied but can sound harsh at higher volumes. The original
+stochastic-resonance studies used it.
+
+**Steady water sounds** (rain, streams): comparable to white noise for speech masking (Braasch 2015),
+strongly preferred by users, though evidence is thin.
+
+**Volume.** The evidence-supported range is 45–65 dB — a comfortable background level, not louder than
+conversation. Prolonged exposure above 85 dB risks hearing damage.
+
+**Continuous, not intermittent.** All positive studies used continuous noise. The masking mechanism requires
+a steady sound; intermittent noise is itself a distractor.
+
+**What the app should do.** Offer pink, brown and white noise plus steady rain and stream as optional
+background sound during work intervals. Default to a moderate volume. Play continuously while work is
+active; stop during breaks (a break should be quiet). Frame sounds as a personal tool, not a recommendation:
+some people focus better without them.
+
 ## Sources
 
 Eyes: [Johnson & Rosenfield 2023](https://doi.org/10.1097/OPX.0000000000001971) ·
@@ -209,3 +247,9 @@ Water: [EFSA 2010](https://doi.org/10.2903/j.efsa.2010.1459) · [ESPEN 2022](htt
 [Nguyen 2023](https://pubmed.ncbi.nlm.nih.gov/35941821/) · [Stout 2022](https://pubmed.ncbi.nlm.nih.gov/35283036/) ·
 [Desai 2026 (PUSH)](https://pubmed.ncbi.nlm.nih.gov/41864748/) · [Killer 2014](https://pubmed.ncbi.nlm.nih.gov/24416202/) ·
 [Maughan 2016](https://pubmed.ncbi.nlm.nih.gov/26702122/)
+
+Focus sounds: [Söderlund, Sikström & Smart 2007](https://doi.org/10.1111/j.1469-7610.2007.01749.x) ·
+[Söderlund et al. 2010](https://doi.org/10.1186/1744-9081-6-55) ·
+[Helps et al. 2014](https://doi.org/10.1007/s10802-013-9751-8) ·
+[Mehta, Zhu & Cheema 2012](https://doi.org/10.1086/665048) ·
+[Braasch 2015](https://doi.org/10.1121/1.4933685)

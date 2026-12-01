@@ -1,8 +1,8 @@
-# EyeBreak 3.2 — Feature Spec
+# EyeBreak 3.4 — Feature Spec
 
 EyeBreak 2.2.0 (the build in `/Applications`) has no surviving source. 3.0 rebuilt its features here; 3.1 merged in
 Shift Countdown and then moved the break and water model onto the evidence in [EVIDENCE.md](EVIDENCE.md); 3.2 added the
-Pomodoro timer (§14). This file is
+Pomodoro timer (§14); 3.4 added focus sounds (§15) and microphone-aware pausing. This file is
 the source of truth for behaviour and settings keys.
 
 All builds use the bundle ID `com.eyebreak.app`, so they share `UserDefaults`; 2.2.0's key names and formats are kept
@@ -157,13 +157,14 @@ read by the widget — not in UserDefaults.
 - **Popover:** date and shift line with the pause menu; the glass hero (next break, round dots, "Break when you pause
   typing" / "Break after your call"); today's lines; the next glass with I Drank; "Pomodoros today" with a chevron to
   the Pomodoro page, once one runs or one is done today; 5 More Minutes and Skip This Break
-  while a break is due; Take a Break Now; Start Pomodoro / Start Next Pomodoro / Stop Pomodoro; Start Shift from Now /
-  Undo Late Start; Settings (⌘,) and Quit (⌘Q).
+  while a break is due; Take a Break Now; Start Pomodoro / Start Next Pomodoro / Stop Pomodoro; Play Focus Sound / Stop
+  Focus Sound; Start Shift from Now / Undo Late Start; Settings (⌘,) and Quit (⌘Q).
 - **Right-click menu:** pause for 30 min / 1 h / 2 h / until tomorrow / until resumed, or Resume; 5 More Minutes; Take a
-  Break Now; Start / Start Next / Stop Pomodoro; I Drank a Glass of Water; Settings (⌘,); Quit (⌘Q).
+  Break Now; Start / Start Next / Stop Pomodoro; Play / Stop Focus Sound; I Drank a Glass of Water; Settings (⌘,);
+  Quit (⌘Q).
 - **App window** (Dock icon only while open), one page per need, each with at most four essentials and **More options**:
   - **Breaks:** your rhythm (today's line, the week); Rhythm, Break screen, Wait for a pause, Hold during calls. More:
-    timing, daily goal, blink reminders, away detection, the last 30 days, what the week says, preview.
+    timing, daily goal, focus sounds, blink reminders, away detection, the last 30 days, what the week says, preview.
   - **Water:** your rhythm; Remind me, Drink each day, My glass, Ask me. "Work out my goal" opens the calculator. More:
     units, the reminder's look, preview.
   - **Pomodoro:** today (right now with Start / Start Next / Stop, Pomodoros done, time in focus); this week as bars with
@@ -238,3 +239,20 @@ read by the widget — not in UserDefaults.
   Pomodoro break under way runs to its end.
 - Coming back from being away restarts the block (as it does the work interval) and keeps the round; sleep or quitting
   ends the Pomodoro. Its breaks count in the history and the eye line like any other.
+
+## 15. Focus sounds
+
+| Setting | Key | Default |
+|---|---|---|
+| Sound | `focusSoundType` (`Pink Noise` / `Brown Noise` / `White Noise` / `Rain` / `Stream`) | `Pink Noise` |
+| Volume (%) | `focusSoundVolume` | 30 |
+| Play automatically during Pomodoro | `focusSoundAutoPlay` | off |
+
+- **Generated, not bundled:** all five sounds are procedural (Voss-McCartney pink, random-walk brown, amplitude-modulated
+  filtered noise for rain and stream), so no audio files ship. See [EVIDENCE.md](EVIDENCE.md) §6 for the evidence.
+- **Stops during breaks:** the sound pauses when a break starts and resumes when it ends, because rest should be quiet.
+  It also pauses with the timer (idle, screen lock, calls, microphone, off shift) and restarts on wake.
+- **Pomodoro auto-play:** with `focusSoundAutoPlay`, the sound starts when a focus block begins and stops when the
+  Pomodoro ends. A manual play overrides: stopping manually during a block stays stopped; starting manually outside a
+  block stays playing.
+- **Menu and right-click menu:** Play Focus Sound / Stop Focus Sound.

@@ -10,6 +10,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var timerManager: TimerManager!
     private var waterReminderManager: WaterReminderManager!
     private var ambientReminderManager: AmbientReminderManager!
+    private var soundscapeManager: SoundscapeManager!
     private var presenceMonitor: PresenceMonitor!
     private var shiftModel: ShiftModel!
     private var activityModel: ActivityModel!
@@ -42,6 +43,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         timerManager = TimerManager()
         waterReminderManager = WaterReminderManager()
         ambientReminderManager = AmbientReminderManager()
+        soundscapeManager = SoundscapeManager()
         presenceMonitor = PresenceMonitor(shift: shiftModel)
         activityModel = ActivityModel(shift: shiftModel)
         timerManager.onRecord = { [weak self] taken in self?.activityModel.record(taken ? .breakTaken : .breakSkipped) }
@@ -158,6 +160,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             timerManager: timerManager,
             waterManager: waterReminderManager,
             ambientManager: ambientReminderManager,
+            soundscape: soundscapeManager,
             shift: shiftModel,
             activity: activityModel,
             settings: settings,
@@ -343,6 +346,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         if settings.waterReminderEnabled {
             menu.addItem(ClosureMenuItem(title: String(localized: "I Drank a Glass of Water")) { [weak self] in self?.waterReminderManager.drink() })
         }
+        if soundscapeManager.isPlaying {
+            menu.addItem(ClosureMenuItem(title: String(localized: "Stop Focus Sound")) { [weak self] in self?.soundscapeManager.stop() })
+        } else {
+            menu.addItem(ClosureMenuItem(title: String(localized: "Play Focus Sound")) { [weak self] in self?.soundscapeManager.play() })
+        }
         menu.addItem(.separator())
         menu.addItem(ClosureMenuItem(title: String(localized: "Settings…"), keyEquivalent: ",") { [weak self] in self?.showSettings() })
         menu.addItem(ClosureMenuItem(title: String(localized: "Quit EyeBreak"), keyEquivalent: "q") { NSApp.terminate(nil) })
@@ -461,7 +469,32 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { [weak self] paused in
                 self?.waterReminderManager.setPaused(paused)
                 self?.ambientReminderManager.setPaused(paused)
+                self?.soundscapeManager.setPaused(paused)
             }
+            .store(in: &cancellables)
+
+        // Focus sound stops during breaks and resumes after
+        timerManager.$isOnBreak
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] onBreak in self?.soundscapeManager.setBreak(onBreak) }
+            .store(in: &cancellables)
+
+        // Auto-play when a Pomodoro focus block starts
+        timerManager.$pomodoro
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                guard let self else { return }
+                if self.timerManager.isFocusing {
+                    self.soundscapeManager.pomodoroFocusStarted()
+                }
+            }
+            .store(in: &cancellables)
+        // When a Pomodoro ends entirely, stop auto-played sound
+        timerManager.$pomodoro
+            .filter { $0 == nil }
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.soundscapeManager.pomodoroFocusEnded() }
             .store(in: &cancellables)
 
         // A Pomodoro's block runs uninterrupted: water waits for its breaks, which ask for it

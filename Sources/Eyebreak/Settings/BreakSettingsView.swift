@@ -58,6 +58,7 @@ struct BreakSettingsView: View {
             MoreOptions {
                 timing
                 goal
+                focusSounds
                 blinks
                 away
                 history
@@ -125,6 +126,19 @@ struct BreakSettingsView: View {
                 StepperRow(title: "Breaks a day", valueText: String(localized: "\(settings.dailyBreakGoal) breaks"),
                            value: $settings.dailyBreakGoal, range: 1...60)
             }
+        }
+    }
+
+    // MARK: - Focus sounds
+    private var focusSounds: some View {
+        SettingsSection(title: "Focus sounds", footer: "Background noise that plays while you work. Evidence is strongest for pink noise; some people focus better without any. Stops during breaks.") {
+            PickerRow(title: "Sound", detail: .verbatim(settings.focusSoundType.detail), selection: $settings.focusSoundType) {
+                ForEach(FocusSound.allCases) { Text(verbatim: $0.label).tag($0) }
+            }
+            SliderRow(title: "Volume", value: $settings.focusSoundVolume, range: 5...100, step: 5) { "\($0)%" }
+            ToggleRow(title: "Play automatically during Pomodoro",
+                      subtitle: "Starts when a focus block begins, stops when the Pomodoro ends.",
+                      isOn: $settings.focusSoundAutoPlay)
         }
     }
 
