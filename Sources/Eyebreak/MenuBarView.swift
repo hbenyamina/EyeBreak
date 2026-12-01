@@ -14,6 +14,7 @@ struct MenuBarView: View {
     @ObservedObject var timerManager: TimerManager
     @ObservedObject var waterManager: WaterReminderManager
     @ObservedObject var ambientManager: AmbientReminderManager
+    @ObservedObject var soundscape: SoundscapeManager
     @ObservedObject var shift: ShiftModel
     @ObservedObject var activity: ActivityModel
     @ObservedObject var settings: AppSettings
@@ -60,6 +61,11 @@ struct MenuBarView: View {
                 } else {
                     MenuRow(icon: "timer", title: "Start Pomodoro") { timerManager.startPomodoro() }
                         .disabled(timerManager.isOnBreak)
+                }
+                if soundscape.isPlaying {
+                    MenuRow(icon: "speaker.slash", title: "Stop Focus Sound") { soundscape.stop() }
+                } else {
+                    MenuRow(icon: "waveform", title: "Play Focus Sound") { soundscape.play() }
                 }
                 if shift.adjustedWindowToday != nil {
                     MenuRow(icon: "arrow.uturn.backward", title: "Undo Late Start") { shift.clearAdjustedStart() }

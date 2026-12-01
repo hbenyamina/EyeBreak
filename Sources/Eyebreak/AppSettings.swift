@@ -171,6 +171,7 @@ final class AppSettings: ObservableObject {
         case waterReminderEnabled, waterReminderInterval, waterReminderStyle
         case useCustomWaterReminder, customWaterReminderIcon, customWaterReminderMessage
         case ambientRemindersEnabled, ambientReminderIntervalMinutes, ambientReminderDurationSeconds
+        case focusSoundType, focusSoundVolume, focusSoundAutoPlay
         case hasLaunchedBefore
         // 3.2's own switches; 3.0's `showMenuBarCountdown` and 3.1's `menuBarCountdown` are left unread
         case menuBarShowsBreak, menuBarShowsShift, menuBarShowsPomodoro
@@ -252,6 +253,11 @@ final class AppSettings: ObservableObject {
     @Published var ambientRemindersEnabled: Bool { didSet { set(ambientRemindersEnabled, .ambientRemindersEnabled) } }
     @Published var ambientReminderIntervalMinutes: Int { didSet { set(ambientReminderIntervalMinutes, .ambientReminderIntervalMinutes) } }
     @Published var ambientReminderDurationSeconds: Int { didSet { set(ambientReminderDurationSeconds, .ambientReminderDurationSeconds) } }
+
+    // MARK: Focus sounds
+    @Published var focusSoundType: FocusSound { didSet { set(focusSoundType.rawValue, .focusSoundType) } }
+    @Published var focusSoundVolume: Int { didSet { set(focusSoundVolume, .focusSoundVolume) } }
+    @Published var focusSoundAutoPlay: Bool { didSet { set(focusSoundAutoPlay, .focusSoundAutoPlay) } }
 
     // MARK: Appearance
     @Published var themeTypes: [ThemeSurface: ThemeType] {
@@ -390,6 +396,9 @@ final class AppSettings: ObservableObject {
             Key.ambientRemindersEnabled.rawValue: false,
             Key.ambientReminderIntervalMinutes.rawValue: 10,
             Key.ambientReminderDurationSeconds.rawValue: 6,
+            Key.focusSoundType.rawValue: FocusSound.pinkNoise.rawValue,
+            Key.focusSoundVolume.rawValue: 30,
+            Key.focusSoundAutoPlay.rawValue: false,
             Key.hasLaunchedBefore.rawValue: false,
             // The shift, and a Pomodoro while one runs; the eye itself fills before a break
             Key.menuBarShowsBreak.rawValue: false,
@@ -448,6 +457,10 @@ final class AppSettings: ObservableObject {
         ambientRemindersEnabled = defaults.bool(forKey: Key.ambientRemindersEnabled.rawValue)
         ambientReminderIntervalMinutes = max(defaults.integer(forKey: Key.ambientReminderIntervalMinutes.rawValue), 1)
         ambientReminderDurationSeconds = max(defaults.integer(forKey: Key.ambientReminderDurationSeconds.rawValue), 2)
+
+        focusSoundType = FocusSound(rawValue: defaults.string(forKey: Key.focusSoundType.rawValue) ?? "") ?? .pinkNoise
+        focusSoundVolume = min(max(defaults.integer(forKey: Key.focusSoundVolume.rawValue), 0), 100)
+        focusSoundAutoPlay = defaults.bool(forKey: Key.focusSoundAutoPlay.rawValue)
 
         var types: [ThemeSurface: ThemeType] = [:]
         var customs: [ThemeSurface: ColorTheme] = [:]
