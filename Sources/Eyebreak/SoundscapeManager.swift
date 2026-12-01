@@ -79,11 +79,16 @@ final class SoundscapeManager: ObservableObject {
         NSWorkspace.shared.notificationCenter.addObserver(
             self, selector: #selector(handleWake),
             name: NSWorkspace.didWakeNotification, object: nil)
+
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(handleRouteChange),
+            name: .AVAudioEngineConfigurationChange, object: nil)
     }
 
     deinit {
         engine?.stop()
         NSWorkspace.shared.notificationCenter.removeObserver(self)
+        NotificationCenter.default.removeObserver(self)
     }
 
     // MARK: - Controls
@@ -145,6 +150,14 @@ final class SoundscapeManager: ObservableObject {
     @objc private func handleWake() {
         guard isPausedBySystem || isPlaying else { return }
         restart()
+    }
+
+    @objc private func handleRouteChange(_ note: Notification) {
+        guard note.object as? AVAudioEngine === engine else { return }
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.isPlaying else { return }
+            self.stop()
+        }
     }
 
     private func startEngine() {
