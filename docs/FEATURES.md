@@ -31,8 +31,14 @@ evidence-based model (`rhythmModel` = 1), and only when they still hold the old 
   complete blinks: close 2 s, squeeze 2 s, open 1 s. A long break starts with "Stand up and move: refill your water and
   look out of a window" and ends with the same blinks. A break under 20 s has one blink; under 10 s, none.
 - **Breaks wait for you:** due mid-sentence (a key press or drag in the last 3 s), a break waits for a pause, up to
-  2 minutes. While a camera or the microphone is in use (`CallDetector`, no permission needed) it holds until the call
-  ends. Water and blink reminders hold too.
+  2 minutes. While a camera is in use (`CallDetector`, no permission needed) it holds until the call ends. Water and
+  blink reminders hold too.
+- **The microphone stops every timer:** while any app is using the microphone (a call, a recording, dictation;
+  `CallDetector`, no permission needed, checked every 5 s) the break timer, a running Pomodoro, water and blink
+  reminders all pause ("Paused for the microphone, back a minute after it's off", always on). Nothing is dropped or
+  skipped: a minute after it goes off (`microphoneGrace`, so a gap in a call doesn't bring a break) they pick up where
+  they were, not from the start, and a break or glass that came due meanwhile shows then. A break under way when it
+  comes on leaves the screen uncounted, the round unmoved, and comes back the same way.
 - **5 More Minutes:** on the warning, the break, the menu and the right-click menu. Twice per break at most; never a
   skip, and the round doesn't move on, so a long break stays long.
 - **The heads-up is the menu bar:** the eye fills for the last minute and while a break waits. The toast is optional.

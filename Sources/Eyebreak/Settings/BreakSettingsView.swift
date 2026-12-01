@@ -51,7 +51,7 @@ struct BreakSettingsView: View {
                           subtitle: "Up to 2 minutes, so a break doesn't land mid-sentence.",
                           isOn: $settings.waitForPause)
                 ToggleRow(title: "Hold breaks during calls",
-                          subtitle: "While a camera or the microphone is on. EyeBreak only checks whether they're on; it never sees or hears anything.",
+                          subtitle: "While a camera is on. The microphone pauses every timer whenever it's on. EyeBreak only checks whether they're on; it never sees or hears anything.",
                           isOn: $settings.holdDuringCalls)
             }
 

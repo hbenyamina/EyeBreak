@@ -9,7 +9,15 @@ final class PresenceMonitor: ObservableObject {
     @Published private(set) var isIdle = false
     @Published private(set) var isScreenLocked = false
     @Published private(set) var isWithinSchedule = true
+    /// On a call by camera; the microphone pauses everything on its own (`isMicrophoneOn`).
     @Published private(set) var isInCall = false
+    /// The microphone is on, or went off less than `microphoneGrace` ago: everything waits
+    /// for it, then comes back, nothing dropped.
+    @Published private(set) var isMicrophoneOn = false
+    /// How long things stay held after the microphone goes off, so a gap in a call or the
+    /// moment you hang up doesn't bring a break straight away.
+    static let microphoneGrace: TimeInterval = 60
+    private var microphoneLastOn: Date?
 
     private let settings: AppSettings
     private let shift: ShiftModel
@@ -51,7 +59,12 @@ final class PresenceMonitor: ObservableObject {
             isIdle = false
         }
 
-        let inCall = settings.holdDuringCalls && (CallDetector.cameraInUse() || CallDetector.microphoneInUse())
+        let now = Date()
+        if CallDetector.microphoneInUse() { microphoneLastOn = now }
+        let micHeld = microphoneLastOn.map { now.timeIntervalSince($0) < Self.microphoneGrace } ?? false
+        if micHeld != isMicrophoneOn { isMicrophoneOn = micHeld }
+
+        let inCall = settings.holdDuringCalls && CallDetector.cameraInUse()
         if inCall != isInCall { isInCall = inCall }
     }
 

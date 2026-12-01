@@ -473,7 +473,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             }
             .store(in: &cancellables)
 
-        // Show the water reminder only while it's due and no break, break warning or call needs
+        // Show the water reminder only while it's due and no break, break warning, call or microphone needs
         // the screen; it reappears once they're over. @Published fires on willSet, so hop to
         // the next main-queue turn before reading the window state.
         Publishers.CombineLatest(
@@ -483,13 +483,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 timerManager.$isInWarningPeriod,
                 timerManager.$isInCall
             ),
-            timerManager.$pomodoro
+            Publishers.CombineLatest(timerManager.$pomodoro, timerManager.$autoPauseReason)
         )
         .receive(on: DispatchQueue.main)
         .sink { [weak self] state, _ in
             guard let self = self else { return }
             let (isDue, isOnBreak, isInWarningPeriod, isInCall) = state
             let shouldShow = isDue && !isOnBreak && !isInWarningPeriod && !isInCall && !self.timerManager.isFocusing
+                && self.timerManager.autoPauseReason != .microphone
             if shouldShow && !self.waterReminderWindowController.isVisible {
                 self.waterReminderWindowController.showReminder(waterManager: self.waterReminderManager)
             } else if !shouldShow {
@@ -500,7 +501,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         ambientReminderManager.onFire = { [weak self] reminder in
             guard let self = self, !self.timerManager.isOnBreak, !self.timerManager.isInWarningPeriod,
-                  !self.timerManager.isInCall, !self.timerManager.isFocusing else { return }
+                  !self.timerManager.isInCall, !self.timerManager.isFocusing,
+                  self.timerManager.autoPauseReason != .microphone else { return }
             self.ambientReminderWindowController.show(reminder, duration: TimeInterval(self.settings.ambientReminderDurationSeconds))
         }
     }
@@ -527,18 +529,21 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - Presence & Schedule
     private func setupPresence() {
-        Publishers.CombineLatest3(presenceMonitor.$isIdle, presenceMonitor.$isScreenLocked, presenceMonitor.$isWithinSchedule)
+        // Every timer (breaks, Pomodoro, water, blinks) stops while the microphone is on
+        Publishers.CombineLatest4(presenceMonitor.$isIdle, presenceMonitor.$isScreenLocked, presenceMonitor.$isWithinSchedule,
+                                  presenceMonitor.$isMicrophoneOn)
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] isIdle, isLocked, isWithinSchedule in
+            .sink { [weak self] isIdle, isLocked, isWithinSchedule, isMicrophoneOn in
                 let reason: PauseReason? = !isWithinSchedule ? .outsideWorkHours
                     : isLocked ? .screenLocked
+                    : isMicrophoneOn ? .microphone
                     : isIdle ? .idle
                     : nil
                 self?.timerManager.setAutoPause(reason)
             }
             .store(in: &cancellables)
 
-        // Breaks and reminders hold while a camera or the microphone is in use
+        // Breaks and reminders hold while a camera is in use
         presenceMonitor.$isInCall
             .removeDuplicates()
             .receive(on: DispatchQueue.main)

@@ -3146,6 +3146,16 @@
         }
       }
     },
+    "Paused for the microphone, back a minute after it's off": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف بسبب الميكروفون، ويعود بعد دقيقة من إيقافه"
+          }
+        }
+      }
+    },
     "Paused until your shift": {
       "localizations": {
         "ar": {
@@ -4614,6 +4624,16 @@
         }
       }
     },
+    "While a camera is on. The microphone pauses every timer whenever it's on. EyeBreak only checks whether they're on; it never sees or hears anything.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أثناء تشغيل الكاميرا. أما الميكروفون فيوقف كل المؤقتات ما دام قيد التشغيل. يتحقق EyeBreak من تشغيلهما فقط، ولا يرى أو يسمع أي شيء."
+          }
+        }
+      }
+    },
     "While a camera or the microphone is in use.": {
       "extractionState": "stale",
       "localizations": {
@@ -4626,6 +4646,7 @@
       }
     },
     "While a camera or the microphone is on. EyeBreak only checks whether they're on; it never sees or hears anything.": {
+      "extractionState": "stale",
       "localizations": {
         "ar": {
           "stringUnit": {
