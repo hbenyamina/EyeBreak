@@ -62,11 +62,7 @@ struct MenuBarView: View {
                     MenuRow(icon: "timer", title: "Start Pomodoro") { timerManager.startPomodoro() }
                         .disabled(timerManager.isOnBreak)
                 }
-                if soundscape.isPlaying {
-                    MenuRow(icon: "speaker.slash", title: "Stop Focus Sound") { soundscape.stop() }
-                } else {
-                    MenuRow(icon: "waveform", title: "Play Focus Sound") { soundscape.play() }
-                }
+                focusSoundPanel
                 if shift.adjustedWindowToday != nil {
                     MenuRow(icon: "arrow.uturn.backward", title: "Undo Late Start") { shift.clearAdjustedStart() }
                 } else if shift.scheduledWindowToday != nil {
@@ -330,6 +326,87 @@ struct MenuBarView: View {
             return timerManager.timeUntilWaterBreak.map(TimerManager.format) ?? "—"
         }
         return waterManager.formattedTimeRemaining
+    }
+
+    // MARK: - Focus Sound
+    private var focusSoundPanel: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 10) {
+                Button {
+                    soundscape.toggle()
+                } label: {
+                    Image(systemName: soundscape.isPlaying ? "stop.fill" : "play.fill")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(soundscape.isPlaying ? Theme.accent : .secondary)
+                        .frame(width: 24, height: 24)
+                        .background(Circle().fill(Color.primary.opacity(0.06)))
+                }
+                .buttonStyle(.plain)
+                .help(Text(soundscape.isPlaying ? "Stop Focus Sound" : "Play Focus Sound"))
+
+                Menu {
+                    ForEach(FocusSound.allCases) { sound in
+                        Button {
+                            settings.focusSoundType = sound
+                        } label: {
+                            HStack {
+                                Text(verbatim: sound.label)
+                                if sound == settings.focusSoundType {
+                                    Image(systemName: "checkmark")
+                                }
+                            }
+                        }
+                    }
+                    Divider()
+                    Toggle(isOn: $settings.focusSoundContinuous) {
+                        Text("Play through breaks")
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: settings.focusSoundType.icon)
+                            .font(.system(size: 11))
+                        Text(verbatim: settings.focusSoundType.label)
+                            .font(.system(size: 12))
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.system(size: 8, weight: .semibold))
+                            .foregroundStyle(.tertiary)
+                    }
+                    .foregroundStyle(.primary)
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+
+                Spacer(minLength: 4)
+
+                Image(systemName: volumeIcon)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 14)
+
+                Slider(value: volumeBinding, in: 5...100, step: 5)
+                    .controlSize(.mini)
+                    .frame(width: 70)
+                    .help(Text("Volume: \(settings.focusSoundVolume)%"))
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
+        }
+    }
+
+    private var volumeIcon: String {
+        let v = settings.focusSoundVolume
+        if v == 0 { return "speaker.slash.fill" }
+        if v < 34 { return "speaker.wave.1.fill" }
+        if v < 67 { return "speaker.wave.2.fill" }
+        return "speaker.wave.3.fill"
+    }
+
+    private var volumeBinding: Binding<Double> {
+        Binding(
+            get: { Double(settings.focusSoundVolume) },
+            set: { settings.focusSoundVolume = Int($0) }
+        )
     }
 
     private var hairline: some View {

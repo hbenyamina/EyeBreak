@@ -122,6 +122,7 @@ final class SoundscapeManager: ObservableObject {
     }
 
     func setBreak(_ onBreak: Bool) {
+        guard !settings.focusSoundContinuous else { return }
         if onBreak && isPlaying {
             engine?.pause()
             isPausedBySystem = true
