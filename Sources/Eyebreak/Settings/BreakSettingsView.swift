@@ -135,7 +135,7 @@ struct BreakSettingsView: View {
             PickerRow(title: "Sound", detail: .verbatim(settings.focusSoundType.detail), selection: $settings.focusSoundType) {
                 ForEach(FocusSound.allCases) { Text(verbatim: $0.label).tag($0) }
             }
-            SliderRow(title: "Volume", value: $settings.focusSoundVolume, range: 5...100, step: 5) { "\($0)%" }
+            SliderRow(title: "Volume", value: $settings.focusSoundVolume, range: 1...100, step: 1) { "\($0)%" }
             ToggleRow(title: "Play through breaks",
                       subtitle: "Keep the sound going during breaks instead of pausing it.",
                       isOn: $settings.focusSoundContinuous)

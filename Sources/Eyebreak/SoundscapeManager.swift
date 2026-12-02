@@ -72,7 +72,7 @@ final class SoundscapeManager: ObservableObject {
             .removeDuplicates()
             .receive(on: DispatchQueue.main)
             .sink { [weak self] volume in
-                self?.engine?.mainMixerNode.outputVolume = Float(volume) / 100
+                self?.engine?.mainMixerNode.outputVolume = SoundscapeManager.linearVolume(from: volume)
             }
             .store(in: &cancellables)
 
@@ -111,26 +111,22 @@ final class SoundscapeManager: ObservableObject {
 
     func setPaused(_ paused: Bool) {
         if paused && isPlaying {
-            engine?.pause()
+            stopEngine()
             isPausedBySystem = true
-            isPlaying = false
         } else if !paused && isPausedBySystem {
-            try? engine?.start()
             isPausedBySystem = false
-            isPlaying = engine?.isRunning == true
+            startEngine()
         }
     }
 
     func setBreak(_ onBreak: Bool) {
         guard !settings.focusSoundContinuous else { return }
         if onBreak && isPlaying {
-            engine?.pause()
+            stopEngine()
             isPausedBySystem = true
-            isPlaying = false
         } else if !onBreak && isPausedBySystem {
-            try? engine?.start()
             isPausedBySystem = false
-            isPlaying = engine?.isRunning == true
+            startEngine()
         }
     }
 
@@ -156,9 +152,22 @@ final class SoundscapeManager: ObservableObject {
     @objc private func handleRouteChange(_ note: Notification) {
         guard note.object as? AVAudioEngine === engine else { return }
         DispatchQueue.main.async { [weak self] in
-            guard let self, self.isPlaying else { return }
-            self.stop()
+            guard let self else { return }
+            if self.isPausedBySystem {
+                self.stopEngine()
+                self.isPausedBySystem = true
+            } else if self.isPlaying {
+                self.stop()
+            }
         }
+    }
+
+    /// Maps 0–100% to a perceptual volume curve: -40 dB at 1% to 0 dB at 100%.
+    /// A linear slider feels right because each step is a constant change in dB.
+    static func linearVolume(from percent: Int) -> Float {
+        guard percent > 0 else { return 0 }
+        let dB: Float = -40 * (1 - Float(min(percent, 100)) / 100)
+        return powf(10, dB / 20)
     }
 
     private func startEngine() {
@@ -182,7 +191,7 @@ final class SoundscapeManager: ObservableObject {
 
         engine.attach(sourceNode)
         engine.connect(sourceNode, to: engine.mainMixerNode, format: format)
-        engine.mainMixerNode.outputVolume = Float(settings.focusSoundVolume) / 100
+        engine.mainMixerNode.outputVolume = Self.linearVolume(from: settings.focusSoundVolume)
 
         do {
             try engine.start()

@@ -382,7 +382,7 @@ struct MenuBarView: View {
                     .foregroundStyle(.secondary)
                     .frame(width: 14)
 
-                Slider(value: volumeBinding, in: 5...100, step: 5)
+                Slider(value: volumeBinding, in: 1...100, step: 1)
                     .controlSize(.mini)
                     .frame(width: 70)
                     .help(Text("Volume: \(settings.focusSoundVolume)%"))
