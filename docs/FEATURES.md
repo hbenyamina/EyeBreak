@@ -46,10 +46,9 @@ evidence-based model (`rhythmModel` = 1), and only when they still hold the old 
 - ESC skips a break (counted), as does ⌥⇧⎋ from any app, also before a break starts or while it waits.
 - **Skip prevention** (`skipPreventionEnabled`, off): when on, hides the Skip button, 5 More Minutes and the ESC/⌥⇧⎋
   shortcuts so every break runs to the end. Settable under Breaks.
-- **Dry-eye warning** (`dryEyeWarningEnabled`, on): after `skipsBeforeDryEyeNudge` (2) skips in a row, the next break
-  opens with one plain line ("2 breaks skipped in a row. Screens cut blinking by about two thirds; this one takes
-  30 seconds."), at most once a day. No picture, no red. Settable under Breaks. (2.2.0's dry-eye picture and 3.0's
-  quotes are gone.)
+- **Dry-eye warning** (`dryEyeWarningEnabled`, off): after `skipsBeforeDryEyeNudge` (5) skips in a row, the next break
+  opens with one gentle line ("It's been a while — this one's just 30 seconds."), at most once a day. No picture, no
+  red. Settable under Breaks. (2.2.0's dry-eye picture and 3.0's quotes are gone.)
 
 ## 2. Break styles (`breakStyle`)
 
@@ -72,7 +71,7 @@ read by the widget — not in UserDefaults.
 | Time zone (nil follows this Mac) | `schedule.timeZoneIdentifier` | nil |
 | Today's late/early start (one day only) | `schedule.adjustedStart` | nil |
 | Widget theme | `themeID` | `slate` |
-| Pause everything outside these hours | UserDefaults `smartScheduleEnabled` (2.2.0 key) | off |
+| Pause everything outside these hours | UserDefaults `smartScheduleEnabled` (2.2.0 key) | on |
 | Ask on unlock | UserDefaults `askOnUnlock` | on |
 | "No" mutes the question until | UserDefaults `shiftStartPromptMutedUntil` | — |
 
@@ -103,7 +102,7 @@ read by the widget — not in UserDefaults.
 | Setting | Key | Default |
 |---|---|---|
 | Remind me to drink | `waterReminderEnabled` | on |
-| Ask me (`withBreaks` / `ownTimer`) | `waterReminderMode` | `withBreaks` |
+| Ask me (`withBreaks` / `ownTimer`) | `waterReminderMode` | `withBreaks` (long break carries the prompt) |
 | Interval on its own timer (min) | `waterReminderInterval` | 60, never under `WaterGoal.minimumInterval` |
 | Daily goal (ml) | `waterGoalML` | 2000 |
 | My glass (ml, at most 500) | `glassSizeML` | 250 |

@@ -14,7 +14,7 @@ struct RhythmWidget: Widget {
                 .widgetURL(URL(string: "eyebreak://statistics"))
         }
         .configurationDisplayName("Rhythm")
-        .description("How you're keeping up with breaks and water today: a straight line while you're on track, a dip where you fell behind.")
+        .description("Your breaks and water today: a straight line while you're on track, dips that catch up on their own.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }

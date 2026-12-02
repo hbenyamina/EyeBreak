@@ -146,8 +146,8 @@ final class StatsStore: ObservableObject {
             if skipped * 4 >= (completed + skipped) {
                 result.append(Insight(
                     icon: "forward",
-                    title: String(localized: "\(skipped) of \(completed + skipped) breaks skipped this week"),
-                    message: String(localized: "\"5 More Minutes\" holds a break back without skipping it."),
+                    title: String(localized: "\(skipped) of \(completed + skipped) breaks passed on this week"),
+                    message: String(localized: "\"5 More Minutes\" holds a break back — it's never counted against you."),
                     tone: .neutral
                 ))
             }

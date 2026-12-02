@@ -123,7 +123,7 @@ struct BreakGuideCard: View {
     /// Plain words, no picture of damage: what skipping does, and how short this one is.
     private var skipNote: String {
         let seconds = Int(timerManager.currentBreakDuration)
-        return String(localized: "\(timerManager.skippedBreakStreak) breaks skipped in a row. Screens cut blinking by about two thirds; this one takes \(SettingsFormat.seconds(seconds)).")
+        return String(localized: "It's been a while — this one's just \(SettingsFormat.seconds(seconds)).")
     }
 
     private func waterRow(_ prompt: BreakWaterPrompt) -> some View {
@@ -172,7 +172,7 @@ struct BreakActions: View {
             if timerManager.canPostpone {
                 Button("5 More Minutes") { timerManager.postpone() }
                     .buttonStyle(SoftButtonStyle(size: .large))
-                    .help(Text("The break comes back in 5 minutes. It isn't counted as skipped."))
+                    .help(Text("The break comes back in 5 minutes. It's never counted against you."))
             }
             if timerManager.canSkip {
                 SkipHint()

@@ -35,7 +35,7 @@ struct BreakSettingsView: View {
                 }
             }
 
-            SettingsSection(title: "Your rhythm", footer: "Straight while you take your breaks; it dips where you skip one.") {
+            SettingsSection(title: "Your rhythm", footer: "Straight while you take your breaks; a dip catches up on its own.") {
                 HabitRhythm(habit: .eyes, activity: activity, now: now,
                             value: String(localized: "\(activity.log.count(.breakTaken, on: now)) of \(activity.breakGoal)"))
             }
@@ -57,7 +57,7 @@ struct BreakSettingsView: View {
                           subtitle: "Hides the Skip button, 5 More Minutes and the ESC shortcut so every break runs to the end.",
                           isOn: $settings.skipPreventionEnabled)
                 ToggleRow(title: "Dry-eye warning",
-                          subtitle: "After several skips in a row, the next break opens with a plain note about why it matters.",
+                          subtitle: "After several skips in a row, the next break opens with a gentle reminder.",
                           isOn: $settings.dryEyeWarningEnabled)
             }
 
@@ -85,7 +85,7 @@ struct BreakSettingsView: View {
 
     // MARK: - Timing
     private var timing: some View {
-        SettingsSection(title: "Timing", footer: "5 More Minutes holds a break back twice at most, and never counts as skipped.") {
+        SettingsSection(title: "Timing", footer: "5 More Minutes holds a break back twice at most, and it's never counted against you.") {
             SliderRow(title: "Work between breaks", value: $settings.workIntervalMinutes, range: 5...90, step: 5, format: SettingsFormat.minutes)
             SliderRow(title: "Break length", value: $settings.breakDurationSeconds, range: 10...120, step: 5, format: SettingsFormat.seconds)
             PickerRow(title: "Long break", detail: "Stand up, refill your water, look out of a window.", selection: $settings.longBreakEvery) {
@@ -125,7 +125,7 @@ struct BreakSettingsView: View {
         return SettingsSection(title: "Daily goal") {
             ToggleRow(
                 title: "Follow my shift",
-                subtitle: .verbatim(String(localized: "\(activity.breakGoal) of the \(scheduled) breaks in a \(shift.schedule.durationText) shift, so a few skipped still counts as a good day.")),
+                subtitle: .verbatim(String(localized: "\(activity.breakGoal) of the \(scheduled) breaks in a \(shift.schedule.durationText) shift — missing a few is completely fine.")),
                 isOn: $settings.breakGoalFollowsShift
             )
             if !settings.breakGoalFollowsShift {

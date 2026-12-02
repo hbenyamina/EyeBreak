@@ -19,7 +19,7 @@ struct WaterSettingsView: View {
 
     var body: some View {
         SettingsPage(pane: .water) {
-            SettingsSection(title: "Your rhythm", footer: "Straight while you keep pace with your goal; it dips when you fall a glass behind. Water, tea and coffee all count.") {
+            SettingsSection(title: "Your rhythm", footer: "Straight while you keep pace with your goal; a dip catches up with your next glass. Water, tea and coffee all count.") {
                 HabitRhythm(habit: .water, activity: activity, now: now,
                             value: WaterAmount.progress(activity.log.waterML(on: now), of: settings.waterGoalML, unit: unit))
             }
