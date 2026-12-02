@@ -50,8 +50,16 @@ final class SoundscapeManager: ObservableObject {
 
     private let settings: AppSettings
     private var engine: AVAudioEngine?
-    private var isPausedBySystem = false
+    private var wantsPlaying = false
     private var autoPlayed = false
+    private var pauseSources: PauseSource = []
+
+    struct PauseSource: OptionSet {
+        let rawValue: Int
+        static let userPause  = PauseSource(rawValue: 1 << 0)
+        static let microphone = PauseSource(rawValue: 1 << 1)
+        static let onBreak    = PauseSource(rawValue: 1 << 2)
+    }
     private var cancellables = Set<AnyCancellable>()
 
     init(settings: AppSettings = .shared) {
@@ -62,7 +70,7 @@ final class SoundscapeManager: ObservableObject {
             .removeDuplicates()
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in
-                guard let self, self.isPlaying else { return }
+                guard let self, self.wantsPlaying else { return }
                 self.restart()
             }
             .store(in: &cancellables)
@@ -94,44 +102,47 @@ final class SoundscapeManager: ObservableObject {
     // MARK: - Controls
 
     func play() {
-        guard !isPlaying else { return }
-        startEngine()
+        wantsPlaying = true
+        if !isPlaying { startEngine() }
     }
 
     func stop() {
-        guard isPlaying || isPausedBySystem else { return }
-        stopEngine()
-        isPausedBySystem = false
+        wantsPlaying = false
         autoPlayed = false
+        if isPlaying { stopEngine() }
     }
 
     func toggle() {
-        if isPlaying { stop() } else { play() }
+        if wantsPlaying { stop() } else { play() }
     }
 
     func setPaused(_ paused: Bool) {
-        if paused && isPlaying {
-            stopEngine()
-            isPausedBySystem = true
-        } else if !paused && isPausedBySystem {
-            isPausedBySystem = false
-            startEngine()
-        }
+        updatePause(.userPause, active: paused)
+    }
+
+    func setMicPaused(_ micOn: Bool) {
+        updatePause(.microphone, active: micOn)
     }
 
     func setBreak(_ onBreak: Bool) {
         guard !settings.focusSoundContinuous else { return }
-        if onBreak && isPlaying {
-            stopEngine()
-            isPausedBySystem = true
-        } else if !onBreak && isPausedBySystem {
-            isPausedBySystem = false
-            startEngine()
+        updatePause(.onBreak, active: onBreak)
+    }
+
+    private func updatePause(_ source: PauseSource, active: Bool) {
+        if active {
+            pauseSources.insert(source)
+            if isPlaying { stopEngine() }
+        } else {
+            pauseSources.remove(source)
+            if pauseSources.isEmpty && wantsPlaying && !isPlaying {
+                startEngine()
+            }
         }
     }
 
     func pomodoroFocusStarted() {
-        guard settings.focusSoundAutoPlay, !isPlaying, !isPausedBySystem else { return }
+        guard settings.focusSoundAutoPlay, !wantsPlaying else { return }
         autoPlayed = true
         play()
     }
@@ -145,20 +156,15 @@ final class SoundscapeManager: ObservableObject {
     // MARK: - Engine
 
     @objc private func handleWake() {
-        guard isPausedBySystem || isPlaying else { return }
+        guard isPlaying else { return }
         restart()
     }
 
     @objc private func handleRouteChange(_ note: Notification) {
         guard note.object as? AVAudioEngine === engine else { return }
         DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
-            if self.isPausedBySystem {
-                self.stopEngine()
-                self.isPausedBySystem = true
-            } else if self.isPlaying {
-                self.stop()
-            }
+            guard let self, self.isPlaying else { return }
+            self.stop()
         }
     }
 
@@ -209,10 +215,8 @@ final class SoundscapeManager: ObservableObject {
     }
 
     private func restart() {
-        let wasPlaying = isPlaying || isPausedBySystem
         stopEngine()
-        isPausedBySystem = false
-        if wasPlaying { startEngine() }
+        if wantsPlaying { startEngine() }
     }
 }
 

@@ -469,11 +469,20 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { [weak self] paused in
                 self?.waterReminderManager.setPaused(paused)
                 self?.ambientReminderManager.setPaused(paused)
-                self?.soundscapeManager.setPaused(paused)
             }
             .store(in: &cancellables)
 
-        // Focus sound stops during breaks and resumes after
+        // Focus sound has its own pause sources so they can't mask each other
+        timerManager.$isPaused
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] paused in self?.soundscapeManager.setPaused(paused) }
+            .store(in: &cancellables)
+        presenceMonitor.$isMicrophoneOn
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] micOn in self?.soundscapeManager.setMicPaused(micOn) }
+            .store(in: &cancellables)
         timerManager.$isOnBreak
             .removeDuplicates()
             .receive(on: DispatchQueue.main)
