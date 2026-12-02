@@ -5237,6 +5237,36 @@
           }
         }
       }
+    },
+    "You're all set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل شيء جاهز"
+          }
+        }
+      }
+    },
+    "Breaks wait for a pause in your typing and hold during calls, so they never land mid-thought. Everything else is under More options.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنتظر الاستراحات توقفك عن الكتابة وتتوقف أثناء المكالمات، فلا تأتي في منتصف فكرة. كل شيء آخر تحت خيارات إضافية."
+          }
+        }
+      }
+    },
+    "When to ask": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متى تسأل"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
