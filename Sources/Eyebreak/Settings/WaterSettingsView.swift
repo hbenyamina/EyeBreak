@@ -1,8 +1,8 @@
 import Combine
 import SwiftUI
 
-/// Water: how you're keeping up, then the goal, the glass and when you're asked. The goal
-/// calculator and the reminder's look wait under their own disclosures.
+/// Water: how you're keeping up, then the switch and the glass size. The daily goal,
+/// schedule, calculator and reminder look are under More options.
 struct WaterSettingsView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var activity: ActivityModel
@@ -19,36 +19,39 @@ struct WaterSettingsView: View {
 
     var body: some View {
         SettingsPage(pane: .water) {
-            SettingsSection(title: "Your rhythm", footer: "Straight while you keep pace with your goal; it dips when you fall a glass behind. Water, tea and coffee all count.") {
+            SettingsSection(title: "Your rhythm", footer: "Straight while you keep pace with your goal; a dip catches up with your next glass. Water, tea and coffee all count.") {
                 HabitRhythm(habit: .water, activity: activity, now: now,
                             value: WaterAmount.progress(activity.log.waterML(on: now), of: settings.waterGoalML, unit: unit))
             }
 
             SettingsSection(title: "Water") {
                 ToggleRow(title: "Remind me to drink", isOn: $settings.waterReminderEnabled)
-                goalRow
                 PickerRow(title: "My glass", detail: "What one \"I Drank\" adds.", selection: $settings.glassSizeML) {
                     ForEach(glassOptions, id: \.self) { ml in
                         Text(verbatim: amount(ml)).tag(ml)
                     }
                 }
-                if settings.waterReminderEnabled {
-                    PickerRow(title: "Ask me", detail: .verbatim(modeDetail), selection: $settings.waterReminderMode) {
-                        ForEach(WaterReminderMode.allCases) { Text(verbatim: $0.label).tag($0) }
-                    }
-                    if !settings.waterRidesWithBreaks {
-                        SliderRow(title: "Every", detail: .verbatim(paceText),
-                                  value: $settings.waterReminderInterval,
-                                  range: WaterGoal.minimumInterval(glass: settings.glassSizeML)...180, step: 5,
-                                  format: SettingsFormat.minutes)
-                    }
-                }
             }
             .environment(\.palette, .water)
 
-            calculator
-
             MoreOptions {
+                SettingsSection(title: "Daily goal") {
+                    goalRow
+                }
+                calculator
+                if settings.waterReminderEnabled {
+                    SettingsSection(title: "When to ask") {
+                        PickerRow(title: "Ask me", detail: .verbatim(modeDetail), selection: $settings.waterReminderMode) {
+                            ForEach(WaterReminderMode.allCases) { Text(verbatim: $0.label).tag($0) }
+                        }
+                        if !settings.waterRidesWithBreaks {
+                            SliderRow(title: "Every", detail: .verbatim(paceText),
+                                      value: $settings.waterReminderInterval,
+                                      range: WaterGoal.minimumInterval(glass: settings.glassSizeML)...180, step: 5,
+                                      format: SettingsFormat.minutes)
+                        }
+                    }
+                }
                 SettingsSection(title: "Units") {
                     PickerRow(title: "Show amounts in", selection: $settings.waterUnit) {
                         ForEach(WaterUnit.allCases) { Text(verbatim: $0.label).tag($0) }

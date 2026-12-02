@@ -46,10 +46,9 @@ evidence-based model (`rhythmModel` = 1), and only when they still hold the old 
 - ESC skips a break (counted), as does ⌥⇧⎋ from any app, also before a break starts or while it waits.
 - **Skip prevention** (`skipPreventionEnabled`, off): when on, hides the Skip button, 5 More Minutes and the ESC/⌥⇧⎋
   shortcuts so every break runs to the end. Settable under Breaks.
-- **Dry-eye warning** (`dryEyeWarningEnabled`, on): after `skipsBeforeDryEyeNudge` (2) skips in a row, the next break
-  opens with one plain line ("2 breaks skipped in a row. Screens cut blinking by about two thirds; this one takes
-  30 seconds."), at most once a day. No picture, no red. Settable under Breaks. (2.2.0's dry-eye picture and 3.0's
-  quotes are gone.)
+- **Dry-eye warning** (`dryEyeWarningEnabled`, off): after `skipsBeforeDryEyeNudge` (5) skips in a row, the next break
+  opens with one gentle line ("It's been a while — this one's just 30 seconds."), at most once a day. No picture, no
+  red. Settable under Breaks. (2.2.0's dry-eye picture and 3.0's quotes are gone.)
 
 ## 2. Break styles (`breakStyle`)
 
@@ -72,7 +71,7 @@ read by the widget — not in UserDefaults.
 | Time zone (nil follows this Mac) | `schedule.timeZoneIdentifier` | nil |
 | Today's late/early start (one day only) | `schedule.adjustedStart` | nil |
 | Widget theme | `themeID` | `slate` |
-| Pause everything outside these hours | UserDefaults `smartScheduleEnabled` (2.2.0 key) | off |
+| Pause everything outside these hours | UserDefaults `smartScheduleEnabled` (2.2.0 key) | on |
 | Ask on unlock | UserDefaults `askOnUnlock` | on |
 | "No" mutes the question until | UserDefaults `shiftStartPromptMutedUntil` | — |
 
@@ -103,7 +102,7 @@ read by the widget — not in UserDefaults.
 | Setting | Key | Default |
 |---|---|---|
 | Remind me to drink | `waterReminderEnabled` | on |
-| Ask me (`withBreaks` / `ownTimer`) | `waterReminderMode` | `withBreaks` |
+| Ask me (`withBreaks` / `ownTimer`) | `waterReminderMode` | `withBreaks` (long break carries the prompt) |
 | Interval on its own timer (min) | `waterReminderInterval` | 60, never under `WaterGoal.minimumInterval` |
 | Daily goal (ml) | `waterGoalML` | 2000 |
 | My glass (ml, at most 500) | `glassSizeML` | 250 |
@@ -165,18 +164,20 @@ read by the widget — not in UserDefaults.
 - **Right-click menu:** pause for 30 min / 1 h / 2 h / until tomorrow / until resumed, or Resume; 5 More Minutes; Take a
   Break Now; Start / Start Next / Stop Pomodoro; Play / Stop Focus Sound; I Drank a Glass of Water; Settings (⌘,);
   Quit (⌘Q).
-- **App window** (Dock icon only while open), one page per need, each with at most four essentials and **More options**:
-  - **Breaks:** your rhythm (today's line, the week); Rhythm, Break screen, Wait for a pause, Hold during calls. More:
-    timing, daily goal, focus sounds, blink reminders, away detection, the last 30 days, what the week says, preview.
-  - **Water:** your rhythm; Remind me, Drink each day, My glass, Ask me. "Work out my goal" opens the calculator. More:
-    units, the reminder's look, preview.
+- **App window** (Dock icon only while open), one page per need, each with one or two key decisions and **More options**:
+  - **Breaks:** your rhythm (today's line, the week); Rhythm, Break screen. More: behaviour (wait for pause, hold during
+    calls, skip prevention, dry-eye warning), timing, daily goal, focus sounds, blink reminders, away detection, the last
+    30 days, what the week says, preview.
+  - **Water:** your rhythm; Remind me, My glass. More: daily goal, "Work out my goal" calculator, when to ask (mode and
+    pace), units, the reminder's look.
   - **Pomodoro:** today (right now with Start / Start Next / Stop, Pomodoros done, time in focus); this week as bars with
     its totals; Focus, Break, Long break, Start the next one by itself. More: the long break's length.
   - **Workday:** today; Starts, Ends, Days, Pause everything outside these hours. More: presets and time zone, the
     unlock question, the End of Shift widget's colours.
   - **App:** theme; Language, Menu bar shows, Open at login. More: sounds, auto-start, reminder colours, keys, reset
     history, about.
-- First launch opens Breaks with a short "How EyeBreak works" callout (`hasLaunchedBefore`).
+- **First launch** opens Breaks with a callout (`hasLaunchedBefore`): "You're all set — breaks wait for a pause in your
+  typing and hold during calls, so they never land mid-thought. Everything else is under More options."
 
 ## 10. Rhythm
 

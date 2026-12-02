@@ -2,9 +2,8 @@ import Charts
 import Combine
 import SwiftUI
 
-/// Breaks: how you're keeping up, then the four things you'd come to change (the rhythm,
-/// what a break looks like, waiting for a pause, holding for calls). Everything else,
-/// history included, is under More options.
+/// Breaks: how you're keeping up, then the two decisions (the rhythm and what a break
+/// looks like). The four behaviour toggles and everything else are under More options.
 struct BreakSettingsView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var stats: StatsStore
@@ -25,17 +24,11 @@ struct BreakSettingsView: View {
     var body: some View {
         SettingsPage(pane: .breaks) {
             if !settings.hasLaunchedBefore {
-                Callout(
-                    icon: "eye",
-                    title: "How EyeBreak works",
-                    message: "Every 20 minutes, 30 seconds to look across the room and blink. Every hour, 5 minutes on your feet. Breaks wait for a pause in your typing and hold during calls. Start by setting your working hours under Workday."
-                ) {
-                    Button("Got It") { settings.hasLaunchedBefore = true }
-                        .buttonStyle(AccentButtonStyle())
-                }
+                Callout(icon: "checkmark.circle", title: "You're all set",
+                        message: "Breaks wait for a pause in your typing and hold during calls, so they never land mid-thought. Everything else is under More options.")
             }
 
-            SettingsSection(title: "Your rhythm", footer: "Straight while you take your breaks; it dips where you skip one.") {
+            SettingsSection(title: "Your rhythm", footer: "Straight while you take your breaks; a dip catches up on its own.") {
                 HabitRhythm(habit: .eyes, activity: activity, now: now,
                             value: String(localized: "\(activity.log.count(.breakTaken, on: now)) of \(activity.breakGoal)"))
             }
@@ -47,21 +40,10 @@ struct BreakSettingsView: View {
                 PickerRow(title: "Break screen", detail: .verbatim(styleDetail), selection: $settings.breakStyle) {
                     ForEach(BreakStyle.choices) { Text(verbatim: $0.label).tag($0) }
                 }
-                ToggleRow(title: "Wait for a pause in my typing",
-                          subtitle: "Up to 2 minutes, so a break doesn't land mid-sentence.",
-                          isOn: $settings.waitForPause)
-                ToggleRow(title: "Hold breaks during calls",
-                          subtitle: "While a camera is on. The microphone pauses every timer whenever it's on. EyeBreak only checks whether they're on; it never sees or hears anything.",
-                          isOn: $settings.holdDuringCalls)
-                ToggleRow(title: "Don't let me skip breaks",
-                          subtitle: "Hides the Skip button, 5 More Minutes and the ESC shortcut so every break runs to the end.",
-                          isOn: $settings.skipPreventionEnabled)
-                ToggleRow(title: "Dry-eye warning",
-                          subtitle: "After several skips in a row, the next break opens with a plain note about why it matters.",
-                          isOn: $settings.dryEyeWarningEnabled)
             }
 
             MoreOptions {
+                behaviour
                 timing
                 goal
                 focusSounds
@@ -83,9 +65,27 @@ struct BreakSettingsView: View {
         return settings.breakStyle.detail
     }
 
+    // MARK: - Behaviour
+    private var behaviour: some View {
+        SettingsSection(title: "Behaviour") {
+            ToggleRow(title: "Wait for a pause in my typing",
+                      subtitle: "Up to 2 minutes, so a break doesn't land mid-sentence.",
+                      isOn: $settings.waitForPause)
+            ToggleRow(title: "Hold breaks during calls",
+                      subtitle: "While a camera is on. The microphone pauses every timer whenever it's on. EyeBreak only checks whether they're on; it never sees or hears anything.",
+                      isOn: $settings.holdDuringCalls)
+            ToggleRow(title: "Don't let me skip breaks",
+                      subtitle: "Hides the Skip button, 5 More Minutes and the ESC shortcut so every break runs to the end.",
+                      isOn: $settings.skipPreventionEnabled)
+            ToggleRow(title: "Dry-eye warning",
+                      subtitle: "After several skips in a row, the next break opens with a gentle reminder.",
+                      isOn: $settings.dryEyeWarningEnabled)
+        }
+    }
+
     // MARK: - Timing
     private var timing: some View {
-        SettingsSection(title: "Timing", footer: "5 More Minutes holds a break back twice at most, and never counts as skipped.") {
+        SettingsSection(title: "Timing", footer: "5 More Minutes holds a break back twice at most, and it's never counted against you.") {
             SliderRow(title: "Work between breaks", value: $settings.workIntervalMinutes, range: 5...90, step: 5, format: SettingsFormat.minutes)
             SliderRow(title: "Break length", value: $settings.breakDurationSeconds, range: 10...120, step: 5, format: SettingsFormat.seconds)
             PickerRow(title: "Long break", detail: "Stand up, refill your water, look out of a window.", selection: $settings.longBreakEvery) {
@@ -125,7 +125,7 @@ struct BreakSettingsView: View {
         return SettingsSection(title: "Daily goal") {
             ToggleRow(
                 title: "Follow my shift",
-                subtitle: .verbatim(String(localized: "\(activity.breakGoal) of the \(scheduled) breaks in a \(shift.schedule.durationText) shift, so a few skipped still counts as a good day.")),
+                subtitle: .verbatim(String(localized: "\(activity.breakGoal) of the \(scheduled) breaks in a \(shift.schedule.durationText) shift — missing a few is completely fine.")),
                 isOn: $settings.breakGoalFollowsShift
             )
             if !settings.breakGoalFollowsShift {

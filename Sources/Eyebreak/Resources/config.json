@@ -2,6 +2,6 @@
     "workDurationMinutes": 20,
     "breakDurationSeconds": 30,
     "warningTimeSeconds": 0,
-    "skipsBeforeDryEyeNudge": 2,
+    "skipsBeforeDryEyeNudge": 5,
     "waterReminderMinutes": 60
 }

@@ -1,16 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "\"5 More Minutes\" holds a break back without skipping it.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "«تأجيل ٥ دقائق» يؤخّر الاستراحة دون أن تُحتسب متخطّاة."
-          }
-        }
-      }
-    },
     "%@": {
       "localizations": {
         "ar": {
@@ -219,22 +209,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "%lld breaks skipped in a row. Screens cut blinking by about two thirds; this one takes %@.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاستراحات المتخطّاة على التوالي: %1$lld. تقلّل الشاشات الرمش بنحو الثلثين، وتستغرق هذه الاستراحة %2$@."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$lld breaks skipped in a row. Screens cut blinking by about two thirds; this one takes %2$@."
           }
         }
       }
@@ -507,22 +481,6 @@
         }
       }
     },
-    "%lld of %lld breaks skipped this week": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاستراحات المتخطّاة هذا الأسبوع: %1$lld من %2$lld"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$lld of %2$lld breaks skipped this week"
-          }
-        }
-      }
-    },
     "%lld of %lld fl oz": {
       "localizations": {
         "ar": {
@@ -535,22 +493,6 @@
           "stringUnit": {
             "state": "new",
             "value": "%1$lld of %2$lld fl oz"
-          }
-        }
-      }
-    },
-    "%lld of the %lld breaks in a %@ shift, so a few skipped still counts as a good day.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld من أصل %2$lld استراحة في يوم عمل مدته %3$@، فتخطّي بعضها لا يمنع أن يكون اليوم جيدًا."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$lld of the %2$lld breaks in a %3$@ shift, so a few skipped still counts as a good day."
           }
         }
       }
@@ -823,16 +765,6 @@
         }
       }
     },
-    "5 More Minutes holds a break back twice at most, and never counts as skipped.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "«تأجيل ٥ دقائق» يؤخّر الاستراحة مرتين على الأكثر، ولا يُحتسب تخطّيًا."
-          }
-        }
-      }
-    },
     ": that's %@ on this Mac": {
       "localizations": {
         "ar": {
@@ -1005,16 +937,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "تعديل ساعات العمل"
-          }
-        }
-      }
-    },
-    "After several skips in a row, the next break opens with a plain note about why it matters.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بعد عدة تخطيات متتالية، تفتتح الاستراحة التالية بملاحظة بسيطة عن أهميتها."
           }
         }
       }
@@ -2274,16 +2196,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "طريقة إراحة العينين."
-          }
-        }
-      }
-    },
-    "How you're keeping up with breaks and water today: a straight line while you're on track, a dip where you fell behind.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مدى الالتزام اليوم بالاستراحات وشرب الماء: خط مستقيم عند الالتزام، وانخفاض عند كل تأخر."
           }
         }
       }
@@ -4088,26 +4000,6 @@
         }
       }
     },
-    "Straight while you keep pace with your goal; it dips when you fall a glass behind. Water, tea and coffee all count.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مستقيم ما دامت الوتيرة متوافقة مع الهدف، وينخفض عند التأخر بكوب. الماء والشاي والقهوة كلها تُحتسب."
-          }
-        }
-      }
-    },
-    "Straight while you take your breaks; it dips where you skip one.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مستقيم ما دامت الاستراحات تؤخذ في وقتها، وينخفض عند تخطّي أي منها."
-          }
-        }
-      }
-    },
     "Suggested": {
       "localizations": {
         "ar": {
@@ -4184,16 +4076,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ألوان سمة التطبيق نفسها."
-          }
-        }
-      }
-    },
-    "The break comes back in 5 minutes. It isn't counted as skipped.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تعود الاستراحة بعد ٥ دقائق، ولا تُحتسب متخطّاة."
           }
         }
       }
@@ -5252,6 +5134,136 @@
           "stringUnit": {
             "state": "translated",
             "value": "يستمر الصوت أثناء الاستراحات بدلاً من إيقافه مؤقتاً."
+          }
+        }
+      }
+    },
+    "Straight while you take your breaks; a dip catches up on its own.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستقيم ما دامت الاستراحات تؤخذ في وقتها، والانخفاض يتعافى من تلقاء نفسه."
+          }
+        }
+      }
+    },
+    "Straight while you keep pace with your goal; a dip catches up with your next glass. Water, tea and coffee all count.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستقيم ما دامت الوتيرة متوافقة مع الهدف، والانخفاض يتعافى مع كوبك التالي. الماء والشاي والقهوة كلها تُحتسب."
+          }
+        }
+      }
+    },
+    "After several skips in a row, the next break opens with a gentle reminder.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد عدة تخطيات متتالية، تفتتح الاستراحة التالية بتذكير لطيف."
+          }
+        }
+      }
+    },
+    "%lld of the %lld breaks in a %@ shift — missing a few is completely fine.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld من أصل %2$lld استراحة في يوم عمل مدته %3$@ — لا بأس بتفويت بعضها."
+          }
+        }
+      }
+    },
+    "It's been a while — this one's just %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مضى وقت — لن تستغرق هذه سوى %@."
+          }
+        }
+      }
+    },
+    "The break comes back in 5 minutes. It's never counted against you.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعود الاستراحة بعد ٥ دقائق. لن تُحتسب ضدك أبدًا."
+          }
+        }
+      }
+    },
+    "%lld of %lld breaks passed on this week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاستراحات المتجاوَزة هذا الأسبوع: %1$lld من %2$lld"
+          }
+        }
+      }
+    },
+    "\"5 More Minutes\" holds a break back — it's never counted against you.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«٥ دقائق أخرى» تؤجّل الاستراحة — لن تُحتسب ضدك أبدًا."
+          }
+        }
+      }
+    },
+    "5 More Minutes holds a break back twice at most, and it's never counted against you.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«٥ دقائق أخرى» تؤجّل الاستراحة مرتين على الأكثر، ولن تُحتسب ضدك أبدًا."
+          }
+        }
+      }
+    },
+    "Your breaks and water today: a straight line while you're on track, dips that catch up on their own.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استراحاتك وماؤك اليوم: خط مستقيم ما دمت على المسار، وانخفاضات تتعافى من تلقاء نفسها."
+          }
+        }
+      }
+    },
+    "You're all set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل شيء جاهز"
+          }
+        }
+      }
+    },
+    "Breaks wait for a pause in your typing and hold during calls, so they never land mid-thought. Everything else is under More options.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنتظر الاستراحات توقفك عن الكتابة وتتوقف أثناء المكالمات، فلا تأتي في منتصف فكرة. كل شيء آخر تحت خيارات إضافية."
+          }
+        }
+      }
+    },
+    "When to ask": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متى تسأل"
           }
         }
       }
