@@ -31,6 +31,9 @@ struct FloatingBreakView: View {
 
     @Environment(\.palette) private var palette
 
+    /// A break that opens with desk moves is wider, for the figure.
+    private var hasMoves: Bool { !timerManager.deskMoves.isEmpty }
+
     /// Room for the steps' two lines, plus the water row and the skip note when they show.
     private var height: CGFloat {
         116 + (timerManager.breakIsOnYourFeet && water != nil ? 28 : 0) + (timerManager.showsSkipNote ? 32 : 0)
@@ -74,11 +77,21 @@ struct FloatingBreakView: View {
                     }
                 }
             }
+
+            // The figure keeps its place beside the words, so nothing shifts when a move ends
+            if hasMoves {
+                Group {
+                    if case let .move(move) = timerManager.breakStep {
+                        MoveCount(move: move, elapsed: timerManager.deskMoveElapsed, size: 68)
+                    }
+                }
+                .frame(width: 68, alignment: .top)
+            }
         }
         .padding(.leading, 14)
         .padding(.trailing, 20)
         .padding(.vertical, 14)
-        .frame(width: 440, height: height, alignment: .topLeading)
+        .frame(width: hasMoves ? 524 : 440, height: height, alignment: .topLeading)
         .themedGlass(in: RoundedRectangle(cornerRadius: 24, style: .continuous), palette: palette, frosted: true)
     }
 }

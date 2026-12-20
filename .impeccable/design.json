@@ -734,6 +734,11 @@
         "purpose": "The break guide changing step (state)."
       },
       {
+        "name": "move-figure",
+        "value": "eased in and out at the move's own tempo (e.g. 2s in, 5s hold, 1s back), 30fps; the two end positions only under Reduce Motion",
+        "purpose": "A desk move's jointed puppet showing how to do the move (instruction)."
+      },
+      {
         "name": "disclosure-chevron",
         "value": "ease-out 0.2s, chevron turns 90deg; none under Reduce Motion",
         "purpose": "More options / Work out my goal opening (state)."
@@ -1297,9 +1302,9 @@
       "**Don't** put glass on pages, rows or widgets. Glass is for the sidebar, the popover hero, toasts and break overlays.",
       "**Don't** box settings into grouped forms, stat tiles or card grids.",
       "**Don't** use red. `Theme.alert` is reserved for a warning, and nothing draws in it today; a skipped-breaks note is neutral.",
-      "**Don't** put anything on a break beyond the countdown, the guide card and its actions: no quotes, no pictures of damage.",
+      "**Don't** put anything on a break beyond the countdown, the guide card (with a desk move's figure) and its actions: no quotes, no pictures of damage.",
       "**Don't** use SF Rounded, a second typeface, or emoji in the app's own UI. Custom ambient reminders may carry the user's own emoji.",
-      "**Don't** add decorative motion. Motion only conveys state: the ring ticking down, the break step cross-fading, a disclosure chevron turning (0.2s ease-out), and toasts fading in and out. All of it stops under Reduce Motion: the ring steps once a second and toasts simply appear.",
+      "**Don't** add decorative motion. Motion only conveys state: the ring ticking down, the break step cross-fading, a desk move's figure doing the move at its tempo, a disclosure chevron turning (0.2s ease-out), and toasts fading in and out. All of it stops under Reduce Motion: the ring steps once a second, the figure shows the two ends of its move, and toasts simply appear.",
       "**Don't** add a glow or shadow beyond the countdown ring's glow and the icon's template shadow."
     ]
   }

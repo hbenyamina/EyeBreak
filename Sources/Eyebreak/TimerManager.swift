@@ -75,6 +75,8 @@ class TimerManager: ObservableObject {
     @Published private(set) var round = BreakRound()
     /// The break under way is a long one.
     @Published private(set) var isLongBreak = false
+    /// The desk moves this break opens with, if any.
+    @Published private(set) var deskMoves = BreakMoves.none
     /// The Pomodoro you started, until you stop it (or the Mac sleeps).
     @Published private(set) var pomodoro: Pomodoro?
     /// The break under way closes a Pomodoro block.
@@ -100,8 +102,12 @@ class TimerManager: ObservableObject {
 
     /// What the break asks of you right now.
     var breakStep: BreakStep {
-        BreakGuide.step(elapsed: currentBreakDuration - breakTimeRemaining, duration: currentBreakDuration, isLong: breakIsOnYourFeet)
+        BreakGuide.step(elapsed: breakElapsed, duration: currentBreakDuration, isLong: breakIsOnYourFeet, moves: deskMoves)
     }
+
+    var breakElapsed: TimeInterval { currentBreakDuration - breakTimeRemaining }
+    /// Seconds into the desk move under way.
+    var deskMoveElapsed: TimeInterval { deskMoves.moveElapsed(at: breakElapsed) }
 
     /// Until the next long break starts; nil with long breaks off.
     var timeUntilLongBreak: TimeInterval? {
@@ -289,6 +295,12 @@ class TimerManager: ObservableObject {
         if long {
             isLongBreak = true
             currentBreakDuration = settings.longBreakDuration
+            // `-previewMove chinTuck` shows that move alone; otherwise the pair whose turn it is
+            if let move = UserDefaults.standard.string(forKey: "previewMove").flatMap(DeskMove.init) {
+                deskMoves = move.place == .chair ? BreakMoves(first: move) : BreakMoves(second: move)
+            } else {
+                deskMoves = movesForThisBreak()
+            }
         }
         breakTimeRemaining = max(currentBreakDuration - elapsed, 1)
     }
@@ -326,6 +338,7 @@ class TimerManager: ObservableObject {
         if isOnBreak {
             // Not `endBreak`: the round doesn't move on, so a long break stays long
             isOnBreak = false
+            finishDeskMoves()
             onBreakEnd?(false)
             isLongBreak = false
             isPomodoroBreak = false
@@ -479,6 +492,7 @@ class TimerManager: ObservableObject {
         }
         currentBreakStyle = settings.breakStyle
         breakTimeRemaining = currentBreakDuration
+        deskMoves = movesForThisBreak()
         showsSkipNote = !isPreview && skipNoteIsDue()
         isOnBreak = true
         onBreakStart?()
@@ -494,8 +508,30 @@ class TimerManager: ObservableObject {
         return true
     }
 
+    /// A break on your feet opens with its desk moves, each pair in turn. A notification
+    /// can't show them, and a short break has no room.
+    private func movesForThisBreak() -> BreakMoves {
+        guard settings.deskMovesEnabled, breakIsOnYourFeet, currentBreakStyle != .notificationOnly,
+              BreakGuide.hasRoomForMoves(in: currentBreakDuration) else { return .none }
+        return .turn(UserDefaults.standard.integer(forKey: Self.deskMoveTurnKey), among: settings.enabledDeskMoves,
+                     seatedOnly: settings.deskMovesSeatedOnly)
+    }
+
+    /// The turn moves on once the first move has been shown to its end, so 5 More Minutes
+    /// or an early skip brings the same pair back.
+    private func finishDeskMoves() {
+        if !deskMoves.isEmpty, !isPreviewBreak, breakElapsed >= deskMoves.firstMoveEnd {
+            let defaults = UserDefaults.standard
+            defaults.set(defaults.integer(forKey: Self.deskMoveTurnKey) + 1, forKey: Self.deskMoveTurnKey)
+        }
+        deskMoves = .none
+    }
+
+    private static let deskMoveTurnKey = "deskMoveTurn"
+
     private func endBreak(completed: Bool) {
         isOnBreak = false
+        finishDeskMoves()
         if !isPreviewBreak {
             if isPomodoroBreak {
                 pomodoro?.breakEnded(wasLong: isLongBreak, continues: settings.pomodoroAutoContinue)

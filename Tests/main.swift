@@ -603,8 +603,47 @@ do {
     check("and ends with the blinks", BreakGuide.step(elapsed: 291, duration: 300, isLong: true).isBlink)
     check("a 15 s break has room for one blink", BreakGuide.blinkCycles(for: 15) == 1)
     check("a 5 s break has none", BreakGuide.step(elapsed: 4, duration: 5, isLong: false) == .lookAway)
-    check("every step has words", [BreakStep.lookAway, .standUp, .blink(cycle: 1, of: 2, phase: .close)]
+    check("every step has words", [BreakStep.lookAway, .standUp, .blink(cycle: 1, of: 2, phase: .close), .getUp(next: .heelRaise)]
         .allSatisfy { !$0.title.isEmpty && !$0.detail.isEmpty && !$0.symbol.isEmpty })
+}
+
+// MARK: Desk moves
+
+do {
+    let pair = BreakMoves(first: .chestOpener, second: .chairSquat)
+    check("a long break with moves opens in the chair", BreakGuide.step(elapsed: 0, duration: 300, isLong: true, moves: pair) == .move(.chestOpener))
+    check("…for 40 s", BreakGuide.step(elapsed: 39.9, duration: 300, isLong: true, moves: pair) == .move(.chestOpener))
+    check("then asks you to stand, naming what's next", BreakGuide.step(elapsed: 40, duration: 300, isLong: true, moves: pair) == .getUp(next: .chairSquat))
+    check("then the standing move", BreakGuide.step(elapsed: 46, duration: 300, isLong: true, moves: pair) == .move(.chairSquat))
+    check("…which starts its own clock", pair.moveElapsed(at: 50) == 4 && pair.moveElapsed(at: 12) == 12)
+    check("then the walk", BreakGuide.step(elapsed: 86, duration: 300, isLong: true, moves: pair) == .standUp)
+    check("and the blinks still close it", BreakGuide.step(elapsed: 291, duration: 300, isLong: true, moves: pair).isBlink)
+    check("a short break has no moves", BreakGuide.step(elapsed: 0, duration: 30, isLong: false, moves: pair) == .lookAway)
+    check("nor has a long break under two minutes", BreakGuide.step(elapsed: 0, duration: 90, isLong: true, moves: pair) == .standUp)
+    check("with only a standing move, it opens by standing up",
+          BreakGuide.step(elapsed: 0, duration: 300, isLong: true, moves: BreakMoves(second: .heelRaise)) == .getUp(next: .heelRaise))
+    check("every move takes 40 s", DeskMove.allCases.allSatisfy { $0.seconds == 40 })
+    check("four in the chair, four on your feet, two under the desk",
+          DeskMove.allCases.filter { $0.place == .chair }.count == 4 && DeskMove.allCases.filter(\.isStanding).count == 4
+              && DeskMove.allCases.filter { $0.place == .underDesk }.count == 2)
+    check("every move has words", DeskMove.allCases.allSatisfy { !$0.title.isEmpty && !$0.detail.isEmpty && !$0.area.isEmpty })
+    check("a move starts and ends at rest", DeskMove.allCases.allSatisfy { $0.extent(at: 0) == 0 && $0.extent(at: 40) == 0 })
+    check("holds the position in the middle of a repetition", DeskMove.chinTuck.extent(at: 4) == 1 && DeskMove.chinTuck.extent(at: 12) == 1)
+    check("and never leaves 0…1", DeskMove.allCases.allSatisfy { move in stride(from: 0.0, to: 40, by: 0.25).allSatisfy { (0...1).contains(move.extent(at: $0)) } })
+    check("counts its repetitions", DeskMove.heelRaise.rep(at: 0) == 1 && DeskMove.heelRaise.rep(at: 39.9) == 10 && DeskMove.hipStretch.rep(at: 20) == 2)
+    check("a day of long breaks shows every chair and standing move",
+          Set((0..<8).flatMap { [BreakMoves.turn($0).first, BreakMoves.turn($0).second] }.compactMap { $0 }) == Set(DeskMove.offered(seatedOnly: false)))
+    check("and the pairs change from one round to the next", BreakMoves.turn(0) != BreakMoves.turn(4) && BreakMoves.turn(0).first == BreakMoves.turn(4).first)
+    check("moves switched off are never shown", (0..<12).allSatisfy { BreakMoves.turn($0, among: [.chinTuck, .heelRaise]) == BreakMoves(first: .chinTuck, second: .heelRaise) })
+    check("with the standing ones off, the chair ones remain", BreakMoves.turn(3, among: [.chinTuck, .wristStretch]).second == nil)
+    check("with none left there's nothing to do", BreakMoves.turn(0, among: []).isEmpty)
+
+    let seated = (0..<8).map { BreakMoves.turn($0, seatedOnly: true) }
+    check("seated only never asks you to stand for a move", seated.allSatisfy { $0.second?.isStanding == false && $0.first?.isStanding == false })
+    check("and still pairs the upper body with the legs", Set(seated.compactMap(\.second)) == [.seatedHeelRaise, .legExtension])
+    check("so the second move follows the first with no pause",
+          BreakGuide.step(elapsed: 40, duration: 300, isLong: true, moves: seated[0]) == .move(seated[0].second!))
+    check("the under-desk moves aren't offered otherwise", !DeskMove.offered(seatedOnly: false).contains(.legExtension))
 }
 
 // MARK: The day's break goal
