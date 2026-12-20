@@ -20,6 +20,7 @@ Nothing here is medical advice; it's what the app should and shouldn't claim.
 |---|---|---|---|
 | 20 s break every 20 min (default) | Weak, conflicting | **Change** | 30 s: look ≥3 m away, then two close–squeeze–open blinks |
 | Long breaks off by default; Pomodoro's every 4th | Moderate for ~5 min an hour | **Change** | A 5 min "stand, refill, look out of a window" break about every hour |
+| Nothing for the body beyond "stand up" | Moderate for legs and glucose; Weak to Moderate for neck, shoulders, back | **Add** | Two 40 s moves open the hourly break: one in the chair, one on your feet, or both seated (§3) |
 | Eye Exercise style (follow a dot) | None for the dot; Weak for eye exercises | **Change** | Rebuild as "Look away + blink"; no target on screen |
 | "Blink" / "Look left" pills every 10 min | None for this form | **Remove** (default) | Blinks live inside each break; optional dry-eye mode |
 | Bloodshot eye after 2 skips | Fear without an action backfires; the claim is inaccurate | **Remove** | A neutral, action-first card, at most once a day |
@@ -114,6 +115,27 @@ Breaking up sitting with light walking lowers post-meal glucose and blood pressu
 20 min (Dunstan 2012, *Diabetes Care*, n=19); 5 min every 30 min (Duran 2023, *MSSE*, n=11). Prompts to stand cut long
 sitting bouts (Cochrane, Shrestha 2018, low quality; Evans 2012). **Moderate** for short-term effects. **Add:** make
 the hourly break "stand up, refill your water, look out of a window": posture, water and far focus in one interruption.
+
+**Desk moves (added December 2026).** What long sitting does, and what a move without equipment can do about each.
+Moving often is the main effect; no move "fixes" sitting, and the app doesn't say so.
+
+| Problem | Move | Evidence | Grade |
+|---|---|---|---|
+| Blood sugar and fats after meals; idle leg muscles | Sit down and stand up (chair squat), heel raises | 3 min of half-squats, calf raises and knee raises every 30 min cut glucose, insulin and triglycerides over a day (Dempsey 2016, *Diabetes Care*, n=24, type 2 diabetes); 6 min every 60 min also worked (Homer 2021). Squats every 45 min beat one 30-min walk, and the effect tracked thigh and gluteal muscle activity (Gao 2024, n=18) | **Moderate**, short-term |
+| Blood flow in the legs | Heel raises | Small leg movements while seated kept the popliteal artery's function, which 3 h of still sitting impaired (Morishima 2016, n=11, young adults) | **Weak** |
+| Neck and shoulder pain | Chest opener, shoulder-blade squeeze, chin tuck | Neck, shoulder and scapular strengthening reduces neck pain in office workers (Jones 2024 meta-analysis, low certainty). 2 min a day of band exercise for 10 weeks matched 12 min (Andersen 2011, *Pain*, n=198, people with pain). The app's moves use no band, so expect less | **Weak to Moderate** |
+| New neck and low-back pain | Any of them: changing position | Prompted active breaks or postural shifts: new neck pain 17% vs 44%, low-back 9% vs 33% over 6 months (Waongenngarm 2021, cluster RCT, n=193, high-risk office workers). Against it: extra breaks may make little or no difference in healthy workers (Cochrane, Luger 2019, very uncertain) | **Weak to Moderate**, conflicting |
+| Stiff hips | Hip stretch | Long sitting with low activity goes with about 6° less hip extension (Boukabache 2021, cross-sectional). No trial shows stretching in breaks prevents pain | **Weak** |
+| Lower back | Lean back gently | Rests on Waongenngarm's postural shifts; no trial of this move in breaks | **Weak** |
+| Idle legs, for someone who can't or won't stand for a move | Seated heel raises, straightening one leg under the desk | Leg movement while seated kept leg artery function (Morishima 2016). Continuous seated calf contractions for hours improved glucose after a meal in a laboratory (Hamilton 2022, *iScience*, n=25); 40 seconds an hour is nowhere near that dose, so no such claim | **Weak** |
+| Wrists and forearms | Wrist stretch | No evidence that stretching prevents carpal tunnel syndrome; exercise for existing symptoms is very low certainty (Cochrane, Page 2012). Kept as a comfort move, with no claim | **None** for prevention |
+
+**Add:** each long break (and each Pomodoro break) opens with one move in the chair and, after standing up, one on your
+feet, 40 seconds each, a different pair every time; about 3 minutes are left for walking and water. Every move can be
+switched off. **Seated only** (off by default) keeps the second move in the chair too, under the desk, for an open
+office or a body that would rather not; it is the weaker option, and the break still asks you to stand up afterwards. The dose (a few repetitions about once an hour) is well under the trials' (3 min every 30 min for
+glucose; 2 min of resisted work a day for the neck), so the copy claims only that the moves add to walking about.
+Moves were chosen to be done without equipment and without drawing attention in an open office.
 
 ## 4. Feedback and goals
 
@@ -231,6 +253,13 @@ Breaks and interruptions: [Albulescu 2022](https://doi.org/10.1371/journal.pone.
 
 Movement: [Dunstan 2012](https://pubmed.ncbi.nlm.nih.gov/22374636/) · [Duran 2023](https://doi.org/10.1249/MSS.0000000000003109) ·
 [Shrestha 2018 (Cochrane)](https://doi.org/10.1002/14651858.CD010912.pub5) · [Evans 2012](https://doi.org/10.1016/j.amepre.2012.05.010)
+
+Desk moves: [Dempsey 2016](https://pubmed.ncbi.nlm.nih.gov/27208318/) · [Homer 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8247505) ·
+[Gao 2024](https://doi.org/10.1111/sms.14628) · [Morishima 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4967200) ·
+[Hamilton 2022](https://doi.org/10.1016/j.isci.2022.104869) ·
+[Jones 2024](https://pubmed.ncbi.nlm.nih.gov/38219373/) · [Andersen 2011](https://research.regionh.dk/da/publications/effectiveness-of-small-daily-amounts-of-progressive-resistance-tr/) ·
+[Waongenngarm 2021](https://pubmed.ncbi.nlm.nih.gov/33906239/) · [Luger 2019 (Cochrane)](https://www.cochrane.org/CD012886/OCCHEALTH_work-breaks-preventing-musculoskeletal-symptoms-and-disorders-healthy-workers) ·
+[Boukabache 2021](https://pubmed.ncbi.nlm.nih.gov/33188982/) · [Page 2012 (Cochrane)](https://pubmed.ncbi.nlm.nih.gov/22696387/)
 
 Feedback: [Harkin 2016](https://doi.org/10.1037/bul0000025) · [Lally 2010](https://doi.org/10.1002/ejsp.674) ·
 [Silverman & Barasch 2023](https://doi.org/10.1093/jcr/ucac029) · [Milkman 2021](https://doi.org/10.1038/s41586-021-04128-4) ·

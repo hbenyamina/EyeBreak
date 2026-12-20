@@ -5267,6 +5267,396 @@
           }
         }
       }
+    },
+    "Open your elbows wide": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح المرفقين على اتساعهما"
+          }
+        }
+      }
+    },
+    "Squeeze your shoulder blades": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضمّ لوحَي الكتفين"
+          }
+        }
+      }
+    },
+    "Draw your chin straight back": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرجاع الذقن إلى الخلف"
+          }
+        }
+      }
+    },
+    "Stretch your wrists": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إطالة الرسغين"
+          }
+        }
+      }
+    },
+    "Sit down and stand up": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجلوس ثم النهوض"
+          }
+        }
+      }
+    },
+    "Lift your heels": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رفع الكعبين"
+          }
+        }
+      }
+    },
+    "Stretch your hips": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إطالة الوركين"
+          }
+        }
+      }
+    },
+    "Lean back gently": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الانحناء إلى الخلف برفق"
+          }
+        }
+      }
+    },
+    "Stand up": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوقوف"
+          }
+        }
+      }
+    },
+    "Next: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي: %@"
+          }
+        }
+      }
+    },
+    "Hands behind your head. Elbows wide, then back in, slowly.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليدان خلف الرأس. فتح المرفقين ثم ضمّهما ببطء."
+          }
+        }
+      }
+    },
+    "Arms relaxed. Draw them back and together, hold, let go.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الذراعان مسترخيتان. ضمّ اللوحين إلى الخلف، ثم الثبات، ثم الإرخاء."
+          }
+        }
+      }
+    },
+    "Eyes level, head gliding back. Hold, then relax.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النظر إلى الأمام مع إرجاع الرأس. الثبات ثم الإرخاء."
+          }
+        }
+      }
+    },
+    "Arm out, fingers eased back with the other hand. Then swap.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدّ الذراع وثني الأصابع إلى الخلف برفق باليد الأخرى، ثم التبديل."
+          }
+        }
+      }
+    },
+    "Lower slowly until you touch the chair, then rise.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النزول ببطء حتى ملامسة الكرسي، ثم النهوض."
+          }
+        }
+      }
+    },
+    "Toes on the floor. Rise slowly, lower slowly.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أصابع القدمين على الأرض. الارتفاع ببطء ثم النزول ببطء."
+          }
+        }
+      }
+    },
+    "Step one foot back and ease your hips forward. Then swap.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرجاع إحدى القدمين ودفع الوركين إلى الأمام برفق، ثم التبديل."
+          }
+        }
+      }
+    },
+    "Hands on your hips. Arch back a little, then straighten.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليدان على الخصر. تقويس الظهر قليلًا إلى الخلف، ثم الاعتدال."
+          }
+        }
+      }
+    },
+    "Chest and shoulders": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصدر والكتفان"
+          }
+        }
+      }
+    },
+    "Upper back": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعلى الظهر"
+          }
+        }
+      }
+    },
+    "Neck": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرقبة"
+          }
+        }
+      }
+    },
+    "Wrists and forearms": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرسغان والساعدان"
+          }
+        }
+      }
+    },
+    "Legs": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الساقان"
+          }
+        }
+      }
+    },
+    "Calves and circulation": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عضلات الساق والدورة الدموية"
+          }
+        }
+      }
+    },
+    "Hips": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوركان"
+          }
+        }
+      }
+    },
+    "Lower back": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسفل الظهر"
+          }
+        }
+      }
+    },
+    "%@, in your chair": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@، على الكرسي"
+          }
+        }
+      }
+    },
+    "%@, on your feet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@، وقوفًا"
+          }
+        }
+      }
+    },
+    "Desk moves": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمارين المكتب"
+          }
+        }
+      }
+    },
+    "Open the long break with two moves": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء الاستراحة الطويلة بتمرينين"
+          }
+        }
+      }
+    },
+    "Each takes 40 seconds and needs no equipment. Point at a figure to see it move. Moving often is what offsets sitting; these add to walking about, they don't replace it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستغرق كل تمرين 40 ثانية ولا يحتاج إلى أي أدوات. بتمرير المؤشر فوق الشكل تظهر الحركة. كثرة الحركة هي ما يعوّض الجلوس؛ وهذه التمارين تُضاف إلى المشي ولا تغني عنه."
+          }
+        }
+      }
+    },
+    "Straighten one leg": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدّ إحدى الساقين"
+          }
+        }
+      }
+    },
+    "Feet flat under the desk. Lift your heels slowly, lower slowly.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القدمان على الأرض تحت المكتب. رفع الكعبين ببطء ثم إنزالهما ببطء."
+          }
+        }
+      }
+    },
+    "Under the desk, lift one foot until the knee is straight. Hold, then swap.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحت المكتب، رفع إحدى القدمين حتى تستقيم الركبة. الثبات، ثم التبديل."
+          }
+        }
+      }
+    },
+    "Thighs and knees": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفخذان والركبتان"
+          }
+        }
+      }
+    },
+    "%@, under your desk": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@، تحت المكتب"
+          }
+        }
+      }
+    },
+    "Only moves I can do sitting down": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمارين الجلوس فقط"
+          }
+        }
+      }
+    },
+    "Both moves stay in the chair, small enough to go unnoticed. The break still asks you to stand up afterwards.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبقى التمرينان على الكرسي، بحركات صغيرة لا تلفت الانتباه. وتستمر الاستراحة في التذكير بالوقوف بعدهما."
+          }
+        }
+      }
+    },
+    "One for your neck, shoulders or wrists, then one for your legs, hips or back. A different pair each time.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمرين للرقبة أو الكتفين أو الرسغين، ثم تمرين للساقين أو الوركين أو الظهر. تمرينان مختلفان في كل مرة."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

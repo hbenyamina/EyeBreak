@@ -157,7 +157,7 @@ final class AppSettings: ObservableObject {
 
     private enum Key: String {
         case workIntervalMinutes, breakDurationSeconds, preBreakWarningSeconds, autoStartTimer
-        case longBreakEvery, longBreakMinutes
+        case longBreakEvery, longBreakMinutes, deskMovesEnabled, deskMovesOff, deskMovesSeatedOnly
         case soundEffectsEnabled, breakStyle
         case skipPreventionEnabled, dryEyeWarningEnabled
         case skipsBeforeDryEyeNudge, dailyBreakGoal, breakGoalFollowsShift
@@ -187,6 +187,13 @@ final class AppSettings: ObservableObject {
     /// Every Nth break is a long one; 0 turns long breaks off.
     @Published var longBreakEvery: Int { didSet { set(longBreakEvery, .longBreakEvery) } }
     @Published var longBreakMinutes: Int { didSet { set(longBreakMinutes, .longBreakMinutes) } }
+    /// A long break opens with one desk move in the chair, before standing up.
+    @Published var deskMovesEnabled: Bool { didSet { set(deskMovesEnabled, .deskMovesEnabled) } }
+    /// The moves you'd rather not be shown, by raw value.
+    @Published var deskMovesOff: [String] { didSet { set(deskMovesOff, .deskMovesOff) } }
+    /// Only the moves done sitting down: the second one moves under the desk.
+    @Published var deskMovesSeatedOnly: Bool { didSet { set(deskMovesSeatedOnly, .deskMovesSeatedOnly) } }
+    var enabledDeskMoves: [DeskMove] { DeskMove.allCases.filter { !deskMovesOff.contains($0.rawValue) } }
     /// The heads-up toast before a break; 0 leaves it to the menu bar.
     @Published var preBreakWarningSeconds: Int { didSet { set(preBreakWarningSeconds, .preBreakWarningSeconds) } }
     @Published var autoStartTimer: Bool { didSet { set(autoStartTimer, .autoStartTimer) } }
@@ -402,6 +409,7 @@ final class AppSettings: ObservableObject {
             Key.focusSoundAutoPlay.rawValue: false,
             Key.focusSoundContinuous.rawValue: false,
             Key.hasLaunchedBefore.rawValue: false,
+            Key.deskMovesEnabled.rawValue: true,
             // The shift, and a Pomodoro while one runs; the eye itself fills before a break
             Key.menuBarShowsBreak.rawValue: false,
             Key.menuBarShowsShift.rawValue: true,
@@ -415,6 +423,9 @@ final class AppSettings: ObservableObject {
         autoStartTimer = defaults.bool(forKey: Key.autoStartTimer.rawValue)
         longBreakEvery = max(defaults.integer(forKey: Key.longBreakEvery.rawValue), 0)
         longBreakMinutes = max(defaults.integer(forKey: Key.longBreakMinutes.rawValue), 1)
+        deskMovesEnabled = defaults.bool(forKey: Key.deskMovesEnabled.rawValue)
+        deskMovesOff = defaults.stringArray(forKey: Key.deskMovesOff.rawValue) ?? []
+        deskMovesSeatedOnly = defaults.bool(forKey: Key.deskMovesSeatedOnly.rawValue)
         soundEffectsEnabled = defaults.bool(forKey: Key.soundEffectsEnabled.rawValue)
         let style = BreakStyle(rawValue: defaults.string(forKey: Key.breakStyle.rawValue) ?? "") ?? .blurScreen
         breakStyle = style == .eyeExercise ? .blurScreen : style

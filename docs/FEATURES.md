@@ -1,8 +1,8 @@
-# EyeBreak 3.4 — Feature Spec
+# EyeBreak 3.5 — Feature Spec
 
 EyeBreak 2.2.0 (the build in `/Applications`) has no surviving source. 3.0 rebuilt its features here; 3.1 merged in
 Shift Countdown and then moved the break and water model onto the evidence in [EVIDENCE.md](EVIDENCE.md); 3.2 added the
-Pomodoro timer (§14); 3.4 added focus sounds (§15) and microphone-aware pausing. This file is
+Pomodoro timer (§14); 3.4 added focus sounds (§15) and microphone-aware pausing; 3.5 added desk moves to the long break (§1). This file is
 the source of truth for behaviour and settings keys.
 
 All builds use the bundle ID `com.eyebreak.app`, so they share `UserDefaults`; 2.2.0's key names and formats are kept
@@ -17,6 +17,9 @@ evidence-based model (`rhythmModel` = 1), and only when they still hold the old 
 | Break length (s) | `breakDurationSeconds` | 30 |
 | Long break every Nth break (0 = never) | `longBreakEvery` | 3 (about hourly) |
 | Long break length (min) | `longBreakMinutes` | 5 |
+| Open the long break with two desk moves | `deskMovesEnabled` | on |
+| Desk moves not to show (raw values) | `deskMovesOff` | none |
+| Only moves done sitting down | `deskMovesSeatedOnly` | off |
 | Heads-up toast before a break (s, 0 = menu bar only) | `preBreakWarningSeconds` | 0 |
 | Wait for a pause in typing | `waitForPause` | on |
 | Hold breaks during calls | `holdDuringCalls` | on |
@@ -30,6 +33,17 @@ evidence-based model (`rhythmModel` = 1), and only when they still hold the old 
 - **Every break is a routine** (`BreakGuide`): look across the room (3 m or more) until the last 10 s, then two
   complete blinks: close 2 s, squeeze 2 s, open 1 s. A long break starts with "Stand up and move: refill your water and
   look out of a window" and ends with the same blinks. A break under 20 s has one blink; under 10 s, none.
+- **Desk moves** (`DeskMove`, `BreakMoves`): a break on your feet of 2 minutes or more (the long break, and every
+  Pomodoro break) opens with one move in the chair (open your elbows wide, squeeze your shoulder blades, draw your chin
+  back, stretch your wrists), then "Stand up" for 6 s naming the next one, then one on your feet (sit down and stand up,
+  lift your heels, stretch your hips, lean back gently), then the usual "Stand up and move". Each is 40 s at a set
+  tempo with a count ("3 of 5"). With **Only moves I can do sitting down**, the second move stays in the chair, under
+  the desk (lift your heels, straighten one leg), and follows the first with no "Stand up" between. `MoveFigure` shows
+  how: a jointed drawing puppet with a person's proportions and no face, framed on the part of the body the move is
+  about, the body in ink and the part you move in the accent. Under Reduce Motion it shows the two ends of the move. The
+  pair changes every break (`deskMoveTurn`), moving on only once the first move was shown to its end, so 5 More
+  Minutes brings the same pair back. Breaks → More options → Desk moves has the switch, the seated-only filter and one switch per move on offer, each with
+  its figure (it moves while pointed at). The Notification style has no moves. Why these: `docs/EVIDENCE.md` §3.
 - **Breaks wait for you:** due mid-sentence (a key press or drag in the last 3 s), a break waits for a pause, up to
   2 minutes. While a camera is in use (`CallDetector`, no permission needed) it holds until the call ends. Water and
   blink reminders hold too.

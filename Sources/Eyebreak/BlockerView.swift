@@ -74,10 +74,19 @@ struct BreakGuideCard: View {
 
     private var step: BreakStep { timerManager.breakStep }
     private var large: Bool { size == .large }
+    /// The desk move under way, if the step is one.
+    private var move: DeskMove? {
+        if case let .move(move) = step { return move }
+        return nil
+    }
 
     var body: some View {
         // Centred on the full screen; read from the leading edge inside the window
         VStack(alignment: large ? .center : .leading, spacing: large ? 14 : 6) {
+            if large, let move {
+                MoveCount(move: move, elapsed: timerManager.deskMoveElapsed, size: 132)
+                    .transition(.opacity)
+            }
             if timerManager.showsSkipNote {
                 Text(skipNote)
                     .font(.system(size: large ? 14 : 11))
@@ -94,6 +103,8 @@ struct BreakGuideCard: View {
                 Text(step.title)
                     .font(.system(size: large ? 30 : 15, weight: large ? .medium : .semibold))
                     .foregroundStyle(palette.textStyle)
+                    .lineLimit(large ? nil : 1)
+                    .minimumScaleFactor(large ? 1 : 0.8)
                     .contentTransition(.opacity)
             }
             Text(step.detail)
@@ -143,6 +154,28 @@ struct BreakGuideCard: View {
                 .keyboardShortcut(.defaultAction)
             }
         }
+    }
+}
+
+/// The figure doing the move, over which repetition this is ("3 of 5").
+struct MoveCount: View {
+    let move: DeskMove
+    let elapsed: TimeInterval
+    let size: CGFloat
+
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        VStack(spacing: size > 100 ? 8 : 3) {
+            MoveFigure(move: move, elapsed: elapsed)
+                .frame(width: size, height: size)
+            Text("\(move.rep(at: elapsed)) of \(move.reps)")
+                .font(.system(size: size > 100 ? 13 : 10, weight: .medium))
+                .monospacedDigit()
+                .foregroundStyle(palette.secondaryTextStyle)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(move.rep(at: elapsed)) of \(move.reps)"))
     }
 }
 

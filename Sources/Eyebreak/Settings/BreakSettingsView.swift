@@ -45,6 +45,7 @@ struct BreakSettingsView: View {
             MoreOptions {
                 behaviour
                 timing
+                deskMoves
                 goal
                 focusSounds
                 blinks
@@ -102,6 +103,49 @@ struct BreakSettingsView: View {
                 ForEach([5, 10, 30], id: \.self) { Text(verbatim: SettingsFormat.seconds($0)).tag($0) }
             }
         }
+    }
+
+    // MARK: - Desk moves
+    /// One switch, the seated-only filter, then each move on offer with its figure and its
+    /// own switch: anyone can drop the ones they'd rather not do at their desk.
+    private var deskMoves: some View {
+        SettingsSection(title: "Desk moves",
+                        footer: "Each takes 40 seconds and needs no equipment. Point at a figure to see it move. Moving often is what offsets sitting; these add to walking about, they don't replace it.") {
+            ToggleRow(title: "Open the long break with two moves",
+                      subtitle: "One for your neck, shoulders or wrists, then one for your legs, hips or back. A different pair each time.",
+                      isOn: $settings.deskMovesEnabled)
+            if settings.deskMovesEnabled {
+                ToggleRow(title: "Only moves I can do sitting down",
+                          subtitle: "Both moves stay in the chair, small enough to go unnoticed. The break still asks you to stand up afterwards.",
+                          isOn: $settings.deskMovesSeatedOnly)
+                ForEach(DeskMove.offered(seatedOnly: settings.deskMovesSeatedOnly), id: \.self) { move in
+                    SettingRow(title: .verbatim(move.title), detail: .verbatim(Self.where(move))) {
+                        MovePreview(move: move)
+                            .frame(width: 44, height: 44)
+                        Toggle(move.title, isOn: shows(move))
+                            .labelsHidden()
+                            .controlSize(.small)
+                    }
+                }
+            }
+        }
+    }
+
+    /// "Neck, in your chair"
+    private static func `where`(_ move: DeskMove) -> String {
+        switch move.place {
+        case .chair: return String(localized: "\(move.area), in your chair")
+        case .underDesk: return String(localized: "\(move.area), under your desk")
+        case .standing: return String(localized: "\(move.area), on your feet")
+        }
+    }
+
+    private func shows(_ move: DeskMove) -> Binding<Bool> {
+        Binding(get: { !settings.deskMovesOff.contains(move.rawValue) },
+                set: { on in
+                    settings.deskMovesOff = DeskMove.allCases.map(\.rawValue)
+                        .filter { $0 == move.rawValue ? !on : settings.deskMovesOff.contains($0) }
+                })
     }
 
     /// "Every 3rd Break"; in Arabic an ordinal word, which the number formatter doesn't give:
